@@ -18,11 +18,14 @@ pub fn run(output_dir: &Path) {
     writeln!(f, "k,measure,mean_area_err,std_area_err,mean_hd_err,std_hd_err").unwrap();
 
     for &k in K_VALUES {
-        for &m in &[Measure::Area, Measure::Height, Measure::Angle] {
+        for &m in &[Measure::Area, Measure::Height, Measure::Angle, Measure::Beta, Measure::Perimeter, Measure::Base] {
             let label = match m {
-                Measure::Area   => "area",
-                Measure::Height => "height",
-                Measure::Angle  => "angle",
+                Measure::Area      => "area",
+                Measure::Height    => "height",
+                Measure::Angle     => "angle",
+                Measure::Beta      => "beta",
+                Measure::Perimeter => "perimeter",
+                Measure::Base      => "base",
             };
             let mut area_errs = Vec::new();
             let mut hd_errs   = Vec::new();

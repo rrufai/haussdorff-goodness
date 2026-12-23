@@ -15,7 +15,7 @@ impl Point {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Measure { Area, Height, Angle }
+pub enum Measure { Area, Height, Angle, Beta, Perimeter, Base }
 
 #[derive(Clone, Debug)]
 struct Vertex {
@@ -59,11 +59,31 @@ fn ear_angle(u: Point, v: Point, w: Point) -> f64 {
     (dot / mag).clamp(-1.0, 1.0).acos()
 }
 
+
+fn ear_beta(u: Point, v: Point, w: Point) -> f64 {
+    std::f64::consts::PI - ear_angle(u, v, w)
+}
+
+fn ear_perimeter(u: Point, v: Point, w: Point) -> f64 {
+    let uv = ((v.x-u.x).powi(2)+(v.y-u.y).powi(2)).sqrt();
+    let vw = ((w.x-v.x).powi(2)+(w.y-v.y).powi(2)).sqrt();
+    let uw = ((w.x-u.x).powi(2)+(w.y-u.y).powi(2)).sqrt();
+    uv + vw + uw
+}
+
+fn ear_base(u: Point, v: Point, w: Point) -> f64 {
+    let _ = v;
+    ((w.x-u.x).powi(2)+(w.y-u.y).powi(2)).sqrt()
+}
+
 fn goodness_fn(u: Point, v: Point, w: Point, m: Measure) -> f64 {
     match m {
         Measure::Area   => ear_area(u, v, w),
         Measure::Height => ear_height(u, v, w),
-        Measure::Angle  => ear_angle(u, v, w),
+        Measure::Angle     => ear_angle(u, v, w),
+        Measure::Beta      => ear_beta(u, v, w),
+        Measure::Perimeter => ear_perimeter(u, v, w),
+        Measure::Base      => ear_base(u, v, w),
     }
 }
 

@@ -25,11 +25,14 @@ pub fn run(output_dir: &Path) {
     ];
 
     for &(stream_name, gen) in streams {
-        for &m in &[Measure::Area, Measure::Height, Measure::Angle] {
+        for &m in &[Measure::Area, Measure::Height, Measure::Angle, Measure::Beta, Measure::Perimeter, Measure::Base] {
             let label = match m {
-                Measure::Area   => "area",
-                Measure::Height => "height",
-                Measure::Angle  => "angle",
+                Measure::Area      => "area",
+                Measure::Height    => "height",
+                Measure::Angle     => "angle",
+                Measure::Beta      => "beta",
+                Measure::Perimeter => "perimeter",
+                Measure::Base      => "base",
             };
             let mut constants = Vec::new();
             for seed in 0..N_SEEDS {
