@@ -13,12 +13,15 @@ Paper: <https://github.com/rrufai/haussdorff-goodness>
 ## What this repo contains
 
 The streaming convex hull algorithm maintains a k-vertex convex polygon approximation of a 2D
-point stream using an **ear-based vertex deletion** strategy. This codebase validates three
-theoretical contributions from the paper:
+point stream using an **ear-based vertex deletion** strategy. This codebase validates the
+experimental contributions from the paper:
 
-1. **Hausdorff error bound** — O(1/k^2) relative to hull diameter
-2. **Goodness measure comparison** — ear area <= ear height <= ear angle (leading constants)
-3. **Time lower bound** — Omega(log k) amortized per point for comparison-based algorithms
+1. **Local Hausdorff bound** — each deletion by the ear-height policy introduces O(D/k^2)
+   displacement (proved); the global streaming O(D/k^2) bound is an open problem
+2. **Goodness measure comparison** — six measures: area, height, beta, perimeter, base, angle;
+   no universal coefficient ordering is proved; angle achieves empirical slope ~-0.2 (not O(1/k^2))
+3. **Time upper bound** — O(log k) amortised (proved for the abstract priority-queue spec);
+   a matching lower bound is open
 
 ---
 
@@ -62,7 +65,7 @@ cargo run --release -- --experiment e5 --data-dir data --output results
 | `e3` | Leading constants across input types (disk, ellipse, jagged) | Synthetic |
 | `e4` | Timing benchmark — amortized time per point vs k | Synthetic |
 | `e5` | GPS trajectory — 50,000 Beijing coords (GeoLife) | `data/geolife/` |
-| `e6` | Global airports — 7,678 locations (OpenFlights) | `data/airports.dat` |
+| `e6` | Global airports — 7,698 locations (OpenFlights) | `data/airports.dat` |
 | `e7` | Global earthquakes — 503 epicentres, M4.5+, 30 days (USGS) | `data/earthquakes_4.5_month.csv` |
 
 ---
@@ -92,7 +95,7 @@ Results written to `target/criterion/`.
 ## Plots
 
 ```bash
-python plot.py results/
+python plot.py --results results/ --output figures/
 ```
 
 Requires `matplotlib` and `pandas`.
@@ -103,7 +106,7 @@ Requires `matplotlib` and `pandas`.
 
 ```
 src/
-  hull.rs        — streaming k-hull (ear deletion, three goodness measures)
+  hull.rs        — streaming k-hull (ear deletion, six goodness measures)
   metrics.rs     — area error, Hausdorff distance
   generators.rs  — synthetic stream generators
   stats.rs       — log-log slope fitting, seed averaging
