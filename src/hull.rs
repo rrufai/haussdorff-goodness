@@ -1,8 +1,10 @@
-//! Streaming convex hull -- circumscribed k-gon (outer approximation).
+//! Streaming convex hull -- inscribed k-gon (inner approximation).
 //!
-//! All inserted points lie inside the hull at all times (outer approximation).
+//! All inserted points lie outside or on the approximation hull at all times.
 //! The hull is maintained as a CCW doubly-linked list of arena-indexed vertices.
 //! No polar-angle BST -- CCW adjacency is tracked via prev/next pointers only.
+//! Requires k >= 4: the four-extrema protection always protects N/S/E/W,
+//! which are four distinct vertices only when k >= 4.
 
 #[derive(Clone, Copy, Debug)]
 pub struct Point {
@@ -79,11 +81,8 @@ fn ear_angle(u: Point, v: Point, w: Point) -> f64 {
     (dot / mag).clamp(-1.0, 1.0).acos()
 }
 
-// ear_beta = PI - angle: flat vertices (angle ≈ PI) get low goodness, deleted first.
-// ear_angle alone would delete sharp vertices first (inverted order).
-// Degenerate case (mag < 1e-14): ear_angle returns 0.0, so ear_beta returns PI.
-// That is correct — degenerate zero-length vertices have maximum "flatness" and
-// should be removed first, not protected.
+// ear_beta = PI - angle (exterior turn). Small beta means flat ear, deleted first.
+// Distinct from Angle: Angle deletes sharp ears (small interior angle), Beta deletes flat ears.
 fn ear_beta(u: Point, v: Point, w: Point) -> f64 {
     std::f64::consts::PI - ear_angle(u, v, w)
 }
@@ -100,8 +99,9 @@ fn goodness_fn(u: Point, v: Point, w: Point, m: Measure) -> f64 {
     match m {
         Measure::Area      => ear_area(u, v, w),
         Measure::Height    => ear_height(u, v, w),
-        // Angle goodness: PI - interior_angle, so flat vertices (≈PI) score low and die first.
-        Measure::Angle     => ear_beta(u, v, w),
+        // Angle: interior apex angle; small angle (sharp ear) deleted first.
+        Measure::Angle     => ear_angle(u, v, w),
+        // Beta: exterior turn pi-theta; small beta (flat ear) deleted first.
         Measure::Beta      => ear_beta(u, v, w),
         Measure::Perimeter => ear_perimeter(u, v, w),
         Measure::Base      => ear_base(u, v, w),
@@ -110,7 +110,7 @@ fn goodness_fn(u: Point, v: Point, w: Point, m: Measure) -> f64 {
 
 impl StreamingHull {
     pub fn new(k: usize, measure: Measure) -> Self {
-        assert!(k >= 3);
+        assert!(k >= 4, "k must be >= 4: four-extrema protection requires four distinct protected vertices");
         Self { k, measure, arena: Vec::new(), head: 0, n_hull: 0 }
     }
 
@@ -360,7 +360,7 @@ mod tests {
 
     #[test]
     fn n_hull_bounded_by_k() {
-        for &k in &[3usize, 7, 20] {
+        for &k in &[4usize, 7, 20] {
             let pts = random_disk(1000, k as u64 + 1);
             let mut sh = StreamingHull::new(k, Measure::Height);
             for &p in &pts { sh.insert(p); }
@@ -436,8 +436,8 @@ mod tests {
         // With k=5, all five initial vertices are hull vertices (N,E,S,W,q all on hull).
         // Inserting p=(0.1, 1.0005) makes p the new unique North extremum.
         // Before the fix, update_extrema() ran after delete_min(), so p was not protected
-        // and was deleted (h(p)≈0.0015 < h(q)≈0.535). After the fix, p is protected
-        // before any candidate is selected, so q is deleted instead.
+        // and was deleted. After the fix, p is protected before any candidate is selected;
+        // the unprotected vertex with the smallest eligible height is deleted instead.
         let n  = Point::new( 0.0,    1.0   );
         let e  = Point::new( 1.0,    0.99  );
         let s  = Point::new( 0.0,   -1.0   );
@@ -456,6 +456,22 @@ mod tests {
             (max_y - 1.0005).abs() < 1e-9,
             "North extremum p=(0.1,1.0005) was deleted; retained max_y={max_y:.6}"
         );
+    }
+
+
+    #[test]
+    fn score_definitions() {
+        // u=(-1,0), v=(0,0), w=(1,1): interior angle = 3*PI/4, exterior turn = PI/4.
+        // Verifies Angle and Beta dispatch to distinct functions with opposite orderings.
+        let u = Point::new(-1.0, 0.0);
+        let v = Point::new( 0.0, 0.0);
+        let w = Point::new( 1.0, 1.0);
+        let angle = ear_angle(u, v, w);
+        let beta  = ear_beta(u, v, w);
+        let pi4 = std::f64::consts::FRAC_PI_4;
+        assert!((angle - 3.0 * pi4).abs() < 1e-10, "Angle should be 3*PI/4, got {angle}");
+        assert!((beta  -       pi4).abs() < 1e-10, "Beta should be PI/4, got {beta}");
+        assert!((angle - beta).abs() > 0.1, "Angle and Beta must be distinct scores");
     }
 
 }

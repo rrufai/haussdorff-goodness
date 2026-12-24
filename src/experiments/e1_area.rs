@@ -7,7 +7,7 @@ use crate::metrics::{convex_hull, hausdorff_dist, area_error};
 use crate::generators::circle_boundary_stream;
 use crate::metrics::diam;
 
-const K_VALUES: &[usize] = &[3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 75, 100, 150, 200];
+const K_VALUES: &[usize] = &[4, 5, 6, 8, 10, 15, 20, 30, 50, 75, 100, 150, 200];
 const N: usize = 10_000;
 const N_SEEDS: u64 = 20;
 

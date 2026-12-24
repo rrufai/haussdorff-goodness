@@ -12,12 +12,13 @@ pub fn random_disk(n: usize, seed: u64) -> Vec<Point> {
     }).collect()
 }
 
-/// n points uniformly on the boundary of an axis-aligned ellipse (semi-axes aspect×1 and 1),
-/// in a random streaming order. Every point is a hull vertex.
-/// aspect=2.0 gives a 2:1 ellipse matching the paper's leading-constant experiment.
+/// n points on the boundary of an axis-aligned ellipse (semi-axes aspect and 1) using
+/// equal-angle parametrisation: x=aspect*cos(theta), y=sin(theta). Note: equal-angle
+/// is not uniform arclength (boundary speed varies as sqrt(aspect^2*sin^2+cos^2)).
+/// Points are shuffled into a random streaming order. aspect=2.0 gives a 2:1 ellipse.
 pub fn ellipse_stream(n: usize, aspect: f64, seed: u64) -> Vec<Point> {
     use std::f64::consts::TAU;
-    // Uniform boundary sampling via arc-length parametrisation (approximated by equal angles).
+    // Equal-angle parametrisation: not uniform arclength, but every point is on the boundary.
     let mut pts: Vec<Point> = (0..n).map(|i| {
         let theta = TAU * i as f64 / n as f64;
         Point { x: aspect * theta.cos(), y: theta.sin() }
