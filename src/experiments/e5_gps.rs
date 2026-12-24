@@ -11,7 +11,7 @@ const MAX_PTS: usize = 50_000;
 
 const GPS_DATA_SUBDIR: &str = "gps/geolife_user000";
 const MANIFEST_HASH: &str =
-    "214aa3e7b291b39a5dcf550f4394fd8dbfb3a35345c7bcd7f75262c820f302f5";
+    "9e936268cca657b25db7d82157aae111dd674aba13babe21cac45638deda28c5";
 
 pub fn run(output_dir: &Path, data_dir: &Path) {
     let gps_dir = data_dir.join(GPS_DATA_SUBDIR);

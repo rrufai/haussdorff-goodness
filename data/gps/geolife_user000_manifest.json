@@ -861,5 +861,5 @@
   ],
   "total_files": 171,
   "total_points": 173870,
-  "experiment_uses": "first 50000 points in lexicographic file order"
+  "experiment_uses": "first 50000 points (lexicographic file order)"
 }

@@ -72,9 +72,11 @@ cargo run --release -- --experiment e5 --data-dir data --output results
 
 ## Data files
 
-**GeoLife** (`data/geolife/`): GPS trajectories from Microsoft Research.  
-Download from <https://www.microsoft.com/en-us/research/project/geolife-building-social-networks-using-human-location-history/>
-and place PLT files under `data/geolife/`.
+**GeoLife** (`data/gps/geolife_user000/`): GPS trajectories from Microsoft Research (GeoLife 1.3, user 000).  
+171 PLT files are committed to the repository at `data/gps/geolife_user000/` (173,870 points total).  
+Manifest with per-file SHA-256 hashes: `data/gps/geolife_user000_manifest.json`.  
+The first 50,000 points consume the first 60 sorted files (through `20090415074008.plt`);  
+the full committed subset ends at `20090705025307.plt`.
 
 **OpenFlights** (`data/airports.dat`): included.
 
