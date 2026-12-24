@@ -3,7 +3,7 @@
 Rust implementation of the experiments in:
 
 > **Hausdorff Error Bounds and Goodness Measure Analysis for Streaming Convex Hull Approximation**  
-> Raimi A. Rufai and Dana S. Richards  
+> Raimi A. Rufai  
 > (follow-up to Rufai & Richards, CCCG 2015)
 
 Paper: <https://github.com/rrufai/haussdorff-goodness>
