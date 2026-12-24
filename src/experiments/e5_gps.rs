@@ -31,7 +31,7 @@ pub fn run(output_dir: &Path, data_dir: &Path) {
     writeln!(f, "k,hausdorff_err,area_err").unwrap();
 
     for &k in K_VALUES {
-        let mut sh = StreamingHull::new(k, Measure::Height);
+        let mut sh = StreamingHull::new(k, Measure::Area);
         for &p in &pts { sh.insert(p); }
         let approx = sh.hull_vertices();
         let hd = hausdorff_dist(&approx, &exact);

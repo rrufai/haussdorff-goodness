@@ -115,15 +115,57 @@ impl StreamingHull {
     }
 
     pub fn insert(&mut self, p: Point) {
-        // Bootstrap: accumulate first 3 points, build triangle, then process normally
+        // Bootstrap: accumulate points until we have 3 non-collinear ones.
+        // Collinear/duplicate points are buffered; no triangle until a non-collinear
+        // arrival. After init, all remaining buffered points are re-inserted so none
+        // are silently discarded.
         if self.n_hull == 0 {
-            if self.arena.len() < 3 {
-                self.arena.push(Vertex {
-                    pt: p, goodness: 0.0, prev: 0, next: 0,
-                    alive: true, protected: false,
-                });
-                if self.arena.len() == 3 {
+            // Deduplicate: skip exact duplicate of last stored point
+            if let Some(last) = self.arena.last() {
+                if (last.pt.x - p.x).abs() < 1e-14 && (last.pt.y - p.y).abs() < 1e-14 {
+                    return;
+                }
+            }
+            self.arena.push(Vertex {
+                pt: p, goodness: 0.0, prev: 0, next: 0,
+                alive: true, protected: false,
+            });
+            // Scan for first non-collinear triple in buffered points
+            let n = self.arena.len();
+            if n >= 3 {
+                let mut found = None;
+                 'outer: for i in 0..n {
+                    for j in i+1..n {
+                        for k in j+1..n {
+                            let pi = self.arena[i].pt;
+                            let pj = self.arena[j].pt;
+                            let pk = self.arena[k].pt;
+                            if cross(pi, pj, pk).abs() > 1e-14 {
+                                found = Some((i, j, k));
+                                break 'outer;
+                            }
+                        }
+                    }
+                }
+                if let Some((i, j, k)) = found {
+                    // Collect all other buffered points to re-insert after init
+                    let all_pts: Vec<Point> = self.arena.iter().map(|v| v.pt).collect();
+                    // Reset arena to just the three seed points
+                    let p0 = all_pts[i]; let p1 = all_pts[j]; let p2 = all_pts[k];
+                    self.arena.clear();
+                    for &pt in &[p0, p1, p2] {
+                        self.arena.push(Vertex {
+                            pt, goodness: 0.0, prev: 0, next: 0,
+                            alive: true, protected: false,
+                        });
+                    }
                     self.init_triangle();
+                    // Re-insert remaining buffered points through the normal path
+                    for (idx, &pt) in all_pts.iter().enumerate() {
+                        if idx != i && idx != j && idx != k {
+                            self.insert(pt);
+                        }
+                    }
                 }
             }
             return;
@@ -171,8 +213,16 @@ impl StreamingHull {
         let mut cur = self.head;
         for _ in 0..self.n_hull {
             let nxt = self.arena[cur].next;
-            // p is strictly outside iff it is to the right of some CCW edge
-            if cross(self.arena[cur].pt, self.arena[nxt].pt, p) < -1e-10 {
+            let a = self.arena[cur].pt;
+            let b = self.arena[nxt].pt;
+            // Scale-relative tolerance: |cross| has units length^2.
+            // Use eps * edge_length * max_coord to avoid false interior
+            // classification after rescaling.
+            let edge_len = dist(a, b);
+            let max_coord = a.x.abs().max(a.y.abs()).max(b.x.abs()).max(b.y.abs())
+                               .max(p.x.abs()).max(p.y.abs()).max(1.0);
+            let tol = 1e-10 * edge_len * max_coord;
+            if cross(a, b, p) < -tol {
                 return false;
             }
             cur = nxt;
@@ -479,6 +529,38 @@ mod tests {
     #[should_panic(expected = "k must be >= 4")]
     fn k3_panics() {
         StreamingHull::new(3, Measure::Area);
+    }
+
+
+    #[test]
+    fn collinear_startup_no_silent_loss() {
+        // Reviewer witness: (0,0),(1,0),(2,0) are collinear; (3,0),(0,1) are subsequent.
+        // The fourth point (3,0) must NOT be lost due to degenerate triangle startup.
+        let mut sh = StreamingHull::new(4, Measure::Area);
+        for &(x, y) in &[(0.0,0.0),(1.0,0.0),(2.0,0.0),(3.0,0.0),(0.0,1.0)] {
+            sh.insert(Point::new(x, y));
+        }
+        let verts = sh.hull_vertices();
+        // Exact hull of these 5 points is a triangle: (0,0),(3,0),(0,1).
+        // The area should be 1.5; losing (3,0) gives area 1.0.
+        let area = crate::metrics::polygon_area(&verts);
+        assert!(area > 1.4, "collinear startup lost a point; area={area:.4}");
+    }
+
+    #[test]
+    fn scale_invariant_containment() {
+        // Reviewer witness: small-scale triangle, exterior point ignored due to fixed tol.
+        // (0,0),(1e-6,0),(0,1e-6) form a triangle; (1e-5,0) is exterior East.
+        let mut sh = StreamingHull::new(4, Measure::Area);
+        for &(x, y) in &[(0.0,0.0),(1e-6,0.0),(0.0,1e-6)] {
+            sh.insert(Point::new(x, y));
+        }
+        sh.insert(Point::new(1e-5, 0.0));
+        // (1e-5,0) is strictly outside and should be retained as East extremum
+        let verts = sh.hull_vertices();
+        let max_x = verts.iter().map(|v| v.x).fold(f64::NEG_INFINITY, f64::max);
+        assert!((max_x - 1e-5).abs() < 1e-15,
+            "East extremum 1e-5 was incorrectly classified as interior; max_x={max_x:.2e}");
     }
 
 }
