@@ -1,10 +1,10 @@
 //! Streaming convex hull -- inscribed k-gon (inner approximation).
 //!
-//! All inserted points lie outside or on the approximation hull at all times.
+//! The approximation hull is always a subset of the exact prefix convex hull.
 //! The hull is maintained as a CCW doubly-linked list of arena-indexed vertices.
 //! No polar-angle BST -- CCW adjacency is tracked via prev/next pointers only.
-//! Requires k >= 4: the four-extrema protection always protects N/S/E/W,
-//! which are four distinct vertices only when k >= 4.
+//! Requires k >= 4: the four-extrema protection policy protects up to four
+//! distinct N/S/E/W vertices; k >= 4 accommodates the worst case of all four distinct.
 
 #[derive(Clone, Copy, Debug)]
 pub struct Point {
@@ -462,16 +462,23 @@ mod tests {
     #[test]
     fn score_definitions() {
         // u=(-1,0), v=(0,0), w=(1,1): interior angle = 3*PI/4, exterior turn = PI/4.
-        // Verifies Angle and Beta dispatch to distinct functions with opposite orderings.
+        // Tests the goodness_fn dispatcher, not just the helpers, so the previous bug
+        // of routing both Angle and Beta to ear_beta would be caught here.
         let u = Point::new(-1.0, 0.0);
         let v = Point::new( 0.0, 0.0);
         let w = Point::new( 1.0, 1.0);
-        let angle = ear_angle(u, v, w);
-        let beta  = ear_beta(u, v, w);
+        let angle = goodness_fn(u, v, w, Measure::Angle);
+        let beta  = goodness_fn(u, v, w, Measure::Beta);
         let pi4 = std::f64::consts::FRAC_PI_4;
         assert!((angle - 3.0 * pi4).abs() < 1e-10, "Angle should be 3*PI/4, got {angle}");
         assert!((beta  -       pi4).abs() < 1e-10, "Beta should be PI/4, got {beta}");
         assert!((angle - beta).abs() > 0.1, "Angle and Beta must be distinct scores");
+    }
+
+    #[test]
+    #[should_panic(expected = "k must be >= 4")]
+    fn k3_panics() {
+        StreamingHull::new(3, Measure::Area);
     }
 
 }
