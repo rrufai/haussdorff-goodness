@@ -9,20 +9,25 @@ use crate::gps::load_geolife_dir;
 const K_VALUES: &[usize] = &[5, 10, 20, 50, 100, 200];
 const MAX_PTS: usize = 50_000;
 
+const GPS_DATA_SUBDIR: &str = "gps/geolife_user000";
+const MANIFEST_HASH: &str =
+    "214aa3e7b291b39a5dcf550f4394fd8dbfb3a35345c7bcd7f75262c820f302f5";
+
 pub fn run(output_dir: &Path, data_dir: &Path) {
-    let geolife_dir = data_dir.join("geolife");
-    if !geolife_dir.exists() {
-        eprintln!("E5: data/geolife/ not found -- skipping.");
-        eprintln!("  Download GeoLife from: https://www.microsoft.com/en-us/research/project/geolife-building-social-networks-using-human-location-history/");
-        eprintln!("  Extract to data/geolife/ and re-run.");
+    let gps_dir = data_dir.join(GPS_DATA_SUBDIR);
+    if !gps_dir.exists() {
+        eprintln!("E5: data/{} not found -- skipping.", GPS_DATA_SUBDIR);
+        eprintln!("  Manifest SHA-256: {}", MANIFEST_HASH);
+        eprintln!("  The input files should be committed to the repository under data/{}.", GPS_DATA_SUBDIR);
         return;
     }
-    let all_pts = match load_geolife_dir(&geolife_dir) {
+    let all_pts = match load_geolife_dir(&gps_dir) {
         Ok(v) => v,
         Err(e) => { eprintln!("E5: failed to load GPS data: {e}"); return; }
     };
     let pts: Vec<_> = all_pts.into_iter().take(MAX_PTS).collect();
-    eprintln!("E5: loaded {} GPS points", pts.len());
+    eprintln!("E5: loaded {} GPS points (source: GeoLife 1.3 user 000, manifest {}...)",
+        pts.len(), &MANIFEST_HASH[..16]);
     let exact = convex_hull(&pts);
 
     fs::create_dir_all(output_dir).unwrap();

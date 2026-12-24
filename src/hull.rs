@@ -126,9 +126,9 @@ impl StreamingHull {
     /// collinear with the existing segment when `|cross(p0,p1,p)| <= 1e-14 * dist(p0,p1)^2`,
     /// i.e. the perpendicular height satisfies `h/L <= 1e-14`. Points in this regime
     /// extend the segment endpoints but do not initialize a triangle, so
-    /// `hull_vertices()` returns `[]`. Callers should normalize coordinates to avoid
-    /// this regime, or treat the empty pre-initialization output as a documented
-    /// limitation of the prototype rather than an exact every-prefix model.
+    /// `hull_vertices()` returns `[]`. This `h/L` ratio is scale-invariant: uniform scaling
+    /// of coordinates does not change it. Treat the empty pre-initialization output as a
+    /// documented limitation of the prototype rather than an exact every-prefix model.
     pub fn insert(&mut self, p: Point) {
         // Bootstrap state machine: empty -> point -> segment -> triangle.
         // O(1) work per arrival; no collinear triple scan.
