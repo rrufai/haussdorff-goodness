@@ -2,860 +2,861 @@
   "source": "GeoLife GPS Trajectories 1.3 (Microsoft Research)",
   "url": "https://www.microsoft.com/en-us/download/details.aspx?id=52367",
   "user": "000",
+  "note": "SHA-256 digests computed from LF-normalized bytes (as stored in the Git repository)",
   "files": [
     {
       "file": "20081023025304.plt",
-      "sha256": "af7bbde69d6639663032faba2b23aa5239d1a9f84f75cace5db3d6d6c2b6d086",
+      "sha256": "82b492a580bb38d9a085a5f406ccca0fc03e8f23665e249852a0f95d0205e07e",
       "points": 908
     },
     {
       "file": "20081024020959.plt",
-      "sha256": "5c080c8c224a7e3360e42306569c285e855fdb2ab90a478c5e9ef0f9d49d1987",
+      "sha256": "a5bdb31ed69ff029b704b6418d3b653939f133e2e85eb100d68ac7872b28f5fc",
       "points": 244
     },
     {
       "file": "20081026134407.plt",
-      "sha256": "94d311318962a100f21a9b62510e9c9f6dd2487df48597cc61a6d2ba19e18c67",
+      "sha256": "cb212a973e46e7cc7cc1d4e9c2fddf31dcd7a2659f05cb19f93b5ce21b625ba0",
       "points": 745
     },
     {
       "file": "20081027115449.plt",
-      "sha256": "b5bed6630d88c7b095fcfb2753e1ea3fb2ab54304b9f75d2102ed7c264186534",
+      "sha256": "ee842a9745577c518e16475013ff87231618cd04477b326f08d15caeddc31f64",
       "points": 50
     },
     {
       "file": "20081028003826.plt",
-      "sha256": "29ca9efae763bd28e139f42c2ffdf098e093d9f44d8930e3e7e73da240b62ead",
+      "sha256": "3017287371248e39ac3e24efec34dbc63f00da0fe61f3f2fdf5820d4dd3ae9a7",
       "points": 1477
     },
     {
       "file": "20081029092138.plt",
-      "sha256": "f094d915ca5ddcb5803efbd7bb6bc1f2e5cb4ab2bc6334ebaa1501f85218f5c2",
+      "sha256": "d4301b6f462d4a7498240144ad0022f37c13beb2a363973b85beea8d00c3967b",
       "points": 21
     },
     {
       "file": "20081029093038.plt",
-      "sha256": "870c7797bdcb428d618d82cb7d1c153d574be8519bae8c67e3f38a46e49858c3",
+      "sha256": "4097192a46b7f34e7de6e3acd1b4c7cea4a6425dd31ddaf88e27f718dbf9489e",
       "points": 182
     },
     {
       "file": "20081103101336.plt",
-      "sha256": "c1f0a209a25b9e8fee8fc73234b3d55c41362253cc282bade052b4e9da7140b2",
+      "sha256": "fb55cea9bdd94f7e0146f63fc2b6bc0a5787f81a605c0154a3e08dcea478c920",
       "points": 7
     },
     {
       "file": "20081103232153.plt",
-      "sha256": "40a386197ed619c006396658e4aa886b74e376d9e7270521705344f035c5a8f4",
+      "sha256": "41e389ae5aebe36b708b1cdc9bd516ed6e4b64a0c682523eae4d6078b3014b35",
       "points": 2231
     },
     {
       "file": "20081110013637.plt",
-      "sha256": "9f00a312e273b12a1e76d1b0fe60f37d1b56dce103b91df868577051eafae781",
+      "sha256": "0f5c48a5beb095161738bf6780609b092008c34a9eb1905d47f5c66df75c4375",
       "points": 272
     },
     {
       "file": "20081111001704.plt",
-      "sha256": "aa3f1370074e26915e22b6584387de284830e7b16fa14c57568812163ca442b3",
+      "sha256": "472df74e3ec9ab904a8641376f314c562f53d5ae1543da3a5ee68af7d1009f24",
       "points": 1477
     },
     {
       "file": "20081112023003.plt",
-      "sha256": "6007ea0d14e6012568f8cdb8ad528b763a166001ce59e33ff252c3e646475094",
+      "sha256": "37881ed80a025f78867fe7250200eb9e1af6038f34763d331819cde9490986a2",
       "points": 681
     },
     {
       "file": "20081112091400.plt",
-      "sha256": "7accb8f121307e0da75f4ec7f2faeadd20c8740c4f259113e0f738aad6b96871",
+      "sha256": "1aef0f98ded9afb326dc97d58b6d51dbd1f88cf124e759a7cfc980fbe62d7c41",
       "points": 27
     },
     {
       "file": "20081113034608.plt",
-      "sha256": "6a3afacfbb7cba18160e2a51df933ecda578b492c9b12e5ed4bce0cc01d1ddf8",
+      "sha256": "501bbea4ad4eddf45b602d7224e2d6d6f22931a07e9af301714e5d60dc434c25",
       "points": 494
     },
     {
       "file": "20081114015255.plt",
-      "sha256": "d29778542d1f6281e47bcc6da86555db1909a5d13527b582515a839e37583687",
+      "sha256": "2a2cd6527b5cb930e4ac9a64fe29bfd15fe36ff42b32358c9a795c5bd51d0785",
       "points": 337
     },
     {
       "file": "20081114101436.plt",
-      "sha256": "3a804ae462ae9c939ed7063f6508cbf01fef54def33225407e6c8eada4aa167a",
+      "sha256": "c6f5d0b494c2df9f25b1c66c063dcf10df6cc586d24c655bf6a491cd2f7d5d6a",
       "points": 305
     },
     {
       "file": "20081115010133.plt",
-      "sha256": "5ef24eed2f0bd97beef7ee58bd4045faf1b5614ccdb201b427c2091f4cded24e",
+      "sha256": "d9dd82f9170b6af6a5a17fc2015cbdf5e94fd77fd34c590cd75227f12a7ffcaf",
       "points": 281
     },
     {
       "file": "20081116085532.plt",
-      "sha256": "c08b579b3dfe28fdd2896b30382147b8d5f5361899abe61966b453a0a6b9916d",
+      "sha256": "f6c59a77c412db3f6e45b286fa106502480d3f1ec6026058c2da3b3f94a9adbd",
       "points": 12
     },
     {
       "file": "20081117051133.plt",
-      "sha256": "5bd4caecc166da8d8651055d276d1d316b6602bf715b48317e0f1ffd3d922dd3",
+      "sha256": "8f3973d4d8a8131c434f1b14ee8bdb8d5717c7d914f00bbd27ddbec10383557d",
       "points": 81
     },
     {
       "file": "20081117155223.plt",
-      "sha256": "16256f61a1c00f4a9903759e1f2cdb9d0ac3620eb95a601d547e0b19997ad1a7",
+      "sha256": "5ca5b9e4f8ba07382c57e18c6c83dbfaef69be449cddac1dfeeaf8c3e3e4fcc2",
       "points": 314
     },
     {
       "file": "20081118095005.plt",
-      "sha256": "b044ccc094fe5656ca14980e18678999fb04839fe75a9486756df765c49728c5",
+      "sha256": "2f7c32c4f573e3105c8259a33f921bdb2f633e5cab1b10034a6b46c56293422b",
       "points": 32
     },
     {
       "file": "20081118095400.plt",
-      "sha256": "00158929a74f6ee99e5b4861cf9d101cc53449cf660e35597090080332205217",
+      "sha256": "30c7ff75e49fba8cd0de17525eed4394cbc506261dce56ebd5fc07403a1ee4d3",
       "points": 254
     },
     {
       "file": "20081118162008.plt",
-      "sha256": "bdf415de3ff1adaaac53604aa9f054e14957194e1b07e79ee4a888b9441039f4",
+      "sha256": "f1cf8ca0b42533d1ce981ff8757b7a6cc8547db8c7c1c5a656fe393b0270baf7",
       "points": 7
     },
     {
       "file": "20081119012806.plt",
-      "sha256": "d38b1b24955f61178b0f4dca37c99eb81dc22ecd40d8aa2dd994fc53e336f54a",
+      "sha256": "99d244a85f6b71470cc6c09c2b4afc7001a212822fdc0aa2f59676c49b4bce77",
       "points": 81
     },
     {
       "file": "20081119112035.plt",
-      "sha256": "3b866dd2aad1d60d3c9e70dc01f98ecbe29191fcaf8a4082f8ef49a685c6ea42",
+      "sha256": "e4225e26bfb192f1de8d35be093619053e94afa818b30829ad502b19b7003f78",
       "points": 419
     },
     {
       "file": "20081120035736.plt",
-      "sha256": "c877fa8aa63a6a6e13a9d98b3723dec2c2cbdec8bfdd56bfa8ebe29dda0cb753",
+      "sha256": "3708d31dc0da995e0490229adce11aa5d58e2b2f0e4365043119f969e85f266c",
       "points": 55
     },
     {
       "file": "20081121040936.plt",
-      "sha256": "68e8470f1cbbf16e3c8498b69503fbca21f3edd9a82c3aaa7d346f1763bc2d19",
+      "sha256": "d401a9b373f55c55cd12ce94cd3cce02a00830702532e11824dd4c057c262dc1",
       "points": 7
     },
     {
       "file": "20081121113038.plt",
-      "sha256": "62bc666913096859e2ea890bd13d193f35fb8fe0d34ff99281d3e48ba6b27e63",
+      "sha256": "3c4b6f75c0780d20b8b269ee0ca25f9ce2cecfe7d08f1238261b11fb124e12a0",
       "points": 43
     },
     {
       "file": "20081122012309.plt",
-      "sha256": "2883cc71fecb03ddc6074bf0f43684a288fb2df852ea67f23cb85d9773646311",
+      "sha256": "9ad8073b0b8c1fa5f525fee7e9967fea9bad5beb6ed280b355ad94e8b7a96789",
       "points": 307
     },
     {
       "file": "20081123102153.plt",
-      "sha256": "a086b190205af52c1f5ca2f086995d25aa7ac44d531f4cdf1d81b1f5432d9522",
+      "sha256": "b5b060befc20e7171297e9c8404b838df7627ac06773aee7c70f095e55d2603f",
       "points": 21
     },
     {
       "file": "20081201111827.plt",
-      "sha256": "1f02efcb6d49857b7c48a7f8865cc869a296a50891e52895ce342a6991689975",
+      "sha256": "a7947fcb8602b67de162b77555b1d3f26cb8dd4d2fa8b7501719e00357348a70",
       "points": 183
     },
     {
       "file": "20081202071136.plt",
-      "sha256": "9ae46fd7b86019f24698a38a8e2b3eeaf7c61125a079ef281e0890f2ee14ff3c",
+      "sha256": "f2d8113e201fbba6514ba58dc13b215991e30b05c5720e255a4d7812627dced1",
       "points": 47
     },
     {
       "file": "20081202071531.plt",
-      "sha256": "38e200eb7fa805cd87ec8aeb1baee2e468e9f562b34a0196201f4bdb5fce392a",
+      "sha256": "c0d47f2afee8338a72a3fd7f80291dbf7800e1c6c79bb93032711b03ea08b44d",
       "points": 51
     },
     {
       "file": "20081203032326.plt",
-      "sha256": "d79cb3c8d1337e64c8c143a9e2add0f2dbd1ce44dab2fb706d33bdcfbfff85e0",
+      "sha256": "1f28213faf06b64d7ea2cc9d85dc171fd024a6cae621051ac6276b79a5a5e31f",
       "points": 87
     },
     {
       "file": "20081203151206.plt",
-      "sha256": "115c661a36fd8abd6137ec9d7a100f5650de652e38cb5ab2e2c2d62d93172fa2",
+      "sha256": "e4e0952e9c41c1a353954025404268386d6bc20410dcea65f0002c9484e6429f",
       "points": 279
     },
     {
       "file": "20081203234939.plt",
-      "sha256": "4fbe621672e82a60ccd420998f816e7fc48cf3f265bdda83c0f7e1d28443c31a",
+      "sha256": "2ea22734ac8225bb1613a38737d45a7069fdf7b6292ce80296ed4277035e024c",
       "points": 85
     },
     {
       "file": "20081210023503.plt",
-      "sha256": "6833b19150a3da8f1bb0140b59eb9c21d6679f0963668ed7e20787341c617bd8",
+      "sha256": "6328aa168c893639c22984782e35042278bf09b812cdc777194a8ed0ca985d6e",
       "points": 132
     },
     {
       "file": "20081211044624.plt",
-      "sha256": "c7fc2b4efb7513f3349259eb17e5ff7b01bdd8b1ac0d13b37f7a5db9f0f9615d",
+      "sha256": "e00d01863bd8d6ce94a4f5c88129d3f64bfa491d629b57fb7a08dcfcaceb677f",
       "points": 5
     },
     {
       "file": "20081211121432.plt",
-      "sha256": "d5ef0649cd4f02f2ce05b3ef1f57a24c07aa58161b496ba388a6ebb383d1b1bf",
+      "sha256": "55960dded36762448df3b662d728fffb5564bdebcc9591bea6b6123795a215f4",
       "points": 121
     },
     {
       "file": "20081212042525.plt",
-      "sha256": "1c5ab113094e049bdcb07e4f55c468908e087030358beb1d89129fcdaa2771d2",
+      "sha256": "ae8ea6ef5b0b2c74d06fac7f30eb1265a9c328c4d86ad148a5a00e9d3f4f5f78",
       "points": 338
     },
     {
       "file": "20081212101236.plt",
-      "sha256": "4ba39b64924206b41787b8c33348eaac3c4c354c3cd41dda33c1c926ca15da85",
+      "sha256": "da66d1c8b77576a1421723ca1f6701d7ca59481e3f8a42cdb78410d3e40a576a",
       "points": 96
     },
     {
       "file": "20081214011036.plt",
-      "sha256": "15cc904e10d279cef7a5ca57576bf6a0a38e8742e4e5c3eb27508e4c8336b8e0",
+      "sha256": "ae4e6d3753ccedaddb844c57e9246ff9503fe6c906f033ca281760f3eae3b489",
       "points": 146
     },
     {
       "file": "20090330005208.plt",
-      "sha256": "4f46fe697eef0c64d22c2a4194131f52b1ec8eb1e8e38a28d8318570159c2ea3",
+      "sha256": "b359cc58b90bceac7c47d28537eecd2d7ae8faa6c7dd5b232494351e6bb11360",
       "points": 1328
     },
     {
       "file": "20090331003904.plt",
-      "sha256": "abffc5e6dc56466e909cd6f29b8f44d5c20ba1f43a320f3d978048beaa14d554",
+      "sha256": "430fbab800c8cfc209bc7131bc8105ff2b78dfbdf52d1b1d1e645ec6dc240485",
       "points": 1450
     },
     {
       "file": "20090401050607.plt",
-      "sha256": "4c89268ff4b6324ea55d61948b43ad2ec01eb893a1b4a9958281c4eb39e8147c",
+      "sha256": "0f2a192d106afcfb1d4f0c958760bf0d403b974180350517ae783e2ed51c174f",
       "points": 693
     },
     {
       "file": "20090401202331.plt",
-      "sha256": "d61c0635e0475d86a19be1e2efbc98a1e263abde68f5f43f300cb4600572f4e0",
+      "sha256": "63e813799664539f3da4766465bd24499ffe00ecaeb69028dcb6b10151be4c5b",
       "points": 25
     },
     {
       "file": "20090402060732.plt",
-      "sha256": "7c96c84342cdea21d4e5940eb8076dde8205b3dae661c934c9e691f3cc083a71",
+      "sha256": "72964d78b868b9aec73cf8dc9f82af084101b6a9ab8aeff0616e0cb8b0192b5d",
       "points": 1007
     },
     {
       "file": "20090403011657.plt",
-      "sha256": "d869ff65abee5842335c8ff9d4ddc9a6b2b67adf9c6999df7cfec09710a89c15",
+      "sha256": "f364696643f06c83f2532e9b0b140ba3caaddef8c71662e116f215cb62f98382",
       "points": 14186
     },
     {
       "file": "20090405051938.plt",
-      "sha256": "076ef0962b498bfbda83504b82eee77db6596c71b1c9139d174ba38b82c81472",
+      "sha256": "a98ad4ea307e109ac6147a89c013e1b2b52b4088de1ddfd93905e5b5995751d5",
       "points": 4004
     },
     {
       "file": "20090406023702.plt",
-      "sha256": "a57a0975aa08c6f07dafbe630d8a9b6cf2b3c9be0791f67f9e3e054234d86a11",
+      "sha256": "4f93db59ea67b75e43c5c2d83d0d59afe8ada983b8e4aeb30d847e2ddb7bb434",
       "points": 2238
     },
     {
       "file": "20090409182800.plt",
-      "sha256": "6a2e4a414c24c3070cee78275cdb3c9d25c8cc2c99bae6ee8c69d611af8f82a6",
+      "sha256": "1730ff1dccc1a3e8c0c0c04f5c7ec17c4a048dd68547fc1bf012604427330b74",
       "points": 133
     },
     {
       "file": "20090410021935.plt",
-      "sha256": "552256377c71e3d594aacb01579abb9f62df35cc4a9ce3781b34bce361f7e34a",
+      "sha256": "72bd139d5a7d36b7624fd8406c77b9d6bb71062e2748d37ebf40ea538fd72b56",
       "points": 1886
     },
     {
       "file": "20090411052358.plt",
-      "sha256": "fcaec96433e7930ab9855fc5987b712fc8468c5993df2c018d30f147c91b4a2c",
+      "sha256": "50c4090c6dce24857fb6a76a119cb08a605f0baef8da0745c736924ca029a7fc",
       "points": 2239
     },
     {
       "file": "20090412004905.plt",
-      "sha256": "e6ff8f8d993a8aa53be72d63c8975447eba32da13e8f41383adb2ca0b82d2f3c",
+      "sha256": "809e234ecab24d366b723cbeef0cfe112d0359441ead603e4cc19fd69f2b63e2",
       "points": 129
     },
     {
       "file": "20090412073303.plt",
-      "sha256": "054689f7e3b86ab10823ade88503cb4fa21048aab5e7c50d27559672c79791a4",
+      "sha256": "0d9a2de6e6eae45124dd358bf772131aaeaf69014c78106375edd48c3c26da37",
       "points": 1754
     },
     {
       "file": "20090413050806.plt",
-      "sha256": "c2db1bd41bf5dac3b60db6b74a718caef0703ceda394afa1369778c285c309f4",
+      "sha256": "167542897bf75a6abf02a0835b6214b74d411d569a55dd2b59fc68515fa7ceca",
       "points": 1936
     },
     {
       "file": "20090413144632.plt",
-      "sha256": "c544c88281625eeeccfc6908b9218833f4c6c4872b6d65c1843ee9b564e08f5d",
+      "sha256": "b35bd5339bb31b46635fd87bc6048636677a0e945394d6c90121e0f3b1d87c26",
       "points": 98
     },
     {
       "file": "20090413213935.plt",
-      "sha256": "b65c7e55442434461057a38ce30896950708be3ac64ce45a8479f925647fc35e",
+      "sha256": "381764a48b1383d782f16eff350122d7d99b92a748ba9f39bc991a55db772496",
       "points": 3119
     },
     {
       "file": "20090415000406.plt",
-      "sha256": "12b80e9fdc58696b6ecb12730b1debd48b536e4fb0faaf861c39a201181a897b",
+      "sha256": "3cb0b54884024807acdcc59018f166c27100f626a78ed7bf8d2519da137c372b",
       "points": 145
     },
     {
       "file": "20090415074008.plt",
-      "sha256": "62ae4eddeaca71c0d6d13cab026777d07f472dca66b92f224ae3b0dc57bf6cc0",
+      "sha256": "67df82f68eaf5600d25a8bee765fbb0a1b7de9eb937febe357fcd1d9ec0d73f7",
       "points": 1140
     },
     {
       "file": "20090416002705.plt",
-      "sha256": "15b99e42a79e353df6a234b1309d6b5716d504007d643adc731daeb81a95ed39",
+      "sha256": "ec7cd82a7de75b43eff4d46f179f5a645e0eb01f9cc01c2d09fef6b4f48c626f",
       "points": 1819
     },
     {
       "file": "20090417002430.plt",
-      "sha256": "58fce13d4160d16f5d4eafa385e2e9036f5b1ec9a75fe964ce6411b2d154c0df",
+      "sha256": "259bf5d046ff0e915e8009bcd3e5e0a4731d08dc95a739b64ebfbbc5c2df55bc",
       "points": 898
     },
     {
       "file": "20090418172238.plt",
-      "sha256": "aba3ef0cab182db0b9c0c8446578da64b7f3a642d802bfbad2bc01e554c984a1",
+      "sha256": "4d5ccb27e0d89a6289b2d2aa1121781dd8d5372baa2ca9d886f0e909d635429d",
       "points": 178
     },
     {
       "file": "20090419005226.plt",
-      "sha256": "510435759aa7a1648dc5a625551d129c41639d7f7a15a9353f6a35831d58764b",
+      "sha256": "bc43bb25fa7e4a4d4790346283c7eba19a3b0e6c19ddfdc766f6423b8f23db9c",
       "points": 2844
     },
     {
       "file": "20090419175500.plt",
-      "sha256": "a3b4e5e29b9ed74c2a75a4e47d9485857f87c164b742043a401cc1849aa94201",
+      "sha256": "797a43681130868740d039975799beacadfb9df8eaad442a313e4a876b5b2b55",
       "points": 285
     },
     {
       "file": "20090420013034.plt",
-      "sha256": "6e1f8c8ee8ae89b6ebd64ddd77181c0b7244abffc24c93cfcddd534e0aee696d",
+      "sha256": "ab1249d073cd7f18357528fd3f5eb3d43a0463bf0267afce0485c521c08c0fb0",
       "points": 979
     },
     {
       "file": "20090420235106.plt",
-      "sha256": "60e0afed26717f0842474a7ede89b16833c9b7a758e5ed112d6d22c4f520535e",
+      "sha256": "49a9367bbd9557a0024f2420e88081ef4ed7f86defdaf6e83b0301272023eb38",
       "points": 583
     },
     {
       "file": "20090422023859.plt",
-      "sha256": "9c4e4b7c4d2dfeb880186c73e4668dc7eeb73875fa87cb42a39d1c835cf2ca37",
+      "sha256": "c593a161492b14754b25a31e9f7af3a73f853d5a7e5b703bafcc20b0a08900f1",
       "points": 1103
     },
     {
       "file": "20090422203607.plt",
-      "sha256": "1e0808323d103757ae122462d31a9f14a30048d124c5eae53a173fea66614bdf",
+      "sha256": "f0bced49a607419617122394a6ad3f883cd84e3092c6f38aaa3b35e1afb172f8",
       "points": 95
     },
     {
       "file": "20090423092838.plt",
-      "sha256": "fca88b576db573bbc1ca79b8b8a4f7698d97b9e13363facd96637280f34e9827",
+      "sha256": "e4292c292e49f8a9c7504b407139d8d16d737f3b49251cf949647638c51d9b3e",
       "points": 279
     },
     {
       "file": "20090423181101.plt",
-      "sha256": "8b192784e99d7586c4680937284a577d749c5ffdf365607e77ae70b4a343529b",
+      "sha256": "12fe085663e6c83489f2e6879fd170d9f08cb6c087ab629a45af6a267a76161c",
       "points": 222
     },
     {
       "file": "20090424004737.plt",
-      "sha256": "27384af52e7fbb72c7923217e2ed190c49e0c1366bfc735d0a5226a70c0de72c",
+      "sha256": "5d09ab51b8c639c337b87cc853afce2aeebc91347842090ca9bcb0a33ecd071d",
       "points": 1266
     },
     {
       "file": "20090424171137.plt",
-      "sha256": "432cc74df025abd38ee7904a68e476fa748f2821c3b416f66b28364d3128b5e5",
+      "sha256": "145cf59d83e62fdfb8225d94ae835d3a09dfe0233ffe5de9282786e6744b349b",
       "points": 119
     },
     {
       "file": "20090425005731.plt",
-      "sha256": "a56398907c2753b6fdf42cbb708b062c11659590a57d7e63d4a3ac1e29570921",
+      "sha256": "1f89b17fd2471121eac4e75ff9effa7c26b17941d04f0b9d9e657b480fb22d31",
       "points": 3321
     },
     {
       "file": "20090426025714.plt",
-      "sha256": "f5c82448f4e160390b58276a1fdd404daa572fbe05ed531e8c28a2c3b225506a",
+      "sha256": "98bd6194d971cf1abdf3fb607e1bd3935a3c8efae4b051f03247f5e9dc7c1351",
       "points": 2079
     },
     {
       "file": "20090426175513.plt",
-      "sha256": "284eb577095aa77ede9a76fb98ff32bacad614ccee228eb677a56b0f308f69d5",
+      "sha256": "59f201290b35c360abbe58eebacb9d52c2715693c5b8fbe6d74b9a0c10eed4c3",
       "points": 152
     },
     {
       "file": "20090427010230.plt",
-      "sha256": "f7a67a6676f7ba74997ee57db46e4366fc88eb1e09c81396d855da7691d4a2a7",
+      "sha256": "e983813a0ee55fb0b3309dfaece1fbff53794cb411ffc675c125898f3a04b146",
       "points": 1208
     },
     {
       "file": "20090427215826.plt",
-      "sha256": "d5322690669238470255dd4f96862a780899b3542c80e4587e2546c2c52b8122",
+      "sha256": "9ea5adce190c66fb9e8a31ae3f4b733ef77b4356d9f9c31235f2eecd79c1386b",
       "points": 186
     },
     {
       "file": "20090428051631.plt",
-      "sha256": "d7275dc3c36a846a17ec6ed9a68dadc3f285c391a0b00f2a01202bac6b512b12",
+      "sha256": "abc4d3a70c01635a4afc95094a8e3543c76819b8e2b9eaf17052af0d0fd56988",
       "points": 460
     },
     {
       "file": "20090429005954.plt",
-      "sha256": "c08f495ad6526c7aca76dd89f79fa418a9562ff32274f8db79680d75c4151988",
+      "sha256": "e9cec67de2dd69ff05cda7bf7d7b94d2f8c2bfe515814555744ae79783b7df49",
       "points": 2958
     },
     {
       "file": "20090430032332.plt",
-      "sha256": "a68b5374ac57d8e833fcc3a693761523f80bee91749b2d4b196e9c29f5749553",
+      "sha256": "b806ec7f227e44bfac4e17ced717bb9277c0c423fb083407a6d03dd506573b29",
       "points": 3670
     },
     {
       "file": "20090501035138.plt",
-      "sha256": "25e74d7ee58294578cc65e3b415c24dc926a61e3bfa0dbaeb03fcb8c770fcac5",
+      "sha256": "f2220968750fb4fcb033c992e6d4b2aa49c3eda454a02b15d7b9fbda830696fd",
       "points": 2505
     },
     {
       "file": "20090502074907.plt",
-      "sha256": "3248a8c1c8f65132be060d839953ebcd5d75debf92c997984ac6eef5aee01905",
+      "sha256": "3cd22488a3e8089565e94735431647480b81204c7aae405be897e7e110263fb1",
       "points": 2321
     },
     {
       "file": "20090503033926.plt",
-      "sha256": "f8e9710125c15be867b2d588365bf4e2e7415aed354f4f597f3fc6e24d83f00e",
+      "sha256": "f0c67f51e149ddd091a93c2426cb4d1c6f0a727f11adb9a3e1b5a2ca8f116c55",
       "points": 2359
     },
     {
       "file": "20090504023301.plt",
-      "sha256": "84b5f639218137d987b39b72800e74418cb419899ca68d8c1b40abece07eb0f2",
+      "sha256": "13fb133688e303a8f3bef9aa8a89587c7a9810a9bae4f67b8166496c4e6bb72f",
       "points": 722
     },
     {
       "file": "20090504203925.plt",
-      "sha256": "8609f11816be505afbc44bf4e40fd4bc20632b353a1e6ffd038e4208dbca6ab1",
+      "sha256": "6c14527f3e398b3c24d0a864d1dcacb75dc9d27c6e64300ec0cdcf632389c344",
       "points": 79
     },
     {
       "file": "20090505032432.plt",
-      "sha256": "d975d146f45966f0e306be3f49d03e1329213ae3a5980501ba7466e62e3f5e11",
+      "sha256": "fb1efbc880dab7bcea53f96250bc11848fe98e3652e193b8879f293791cf5d28",
       "points": 665
     },
     {
       "file": "20090505195337.plt",
-      "sha256": "57fb9f9472bc591d973fc1165a8e8deded9d3ba353bb8d04637b11550cee4fd9",
+      "sha256": "2d6113a1e7ba7a682e40aba1ecf7dbe007689e23419373ddc455b798cf45839a",
       "points": 152
     },
     {
       "file": "20090506125906.plt",
-      "sha256": "82282d3b0cafbca56e84fb2725627e02a1fbe5ed21506022b37b2eb8197d3b7c",
+      "sha256": "32b8be982276779be6b15bebc402845d91a2b301fa366046e276968743ce87f2",
       "points": 195
     },
     {
       "file": "20090507024201.plt",
-      "sha256": "e1a1b6d226042ba8e5511639d8b7494ec79da239b9f07f1fe33b1743be414d43",
+      "sha256": "7ed3b725eee60b10927ed9be068585874542ccaf364dfaa62a4f5fff5fdf758e",
       "points": 1080
     },
     {
       "file": "20090507192952.plt",
-      "sha256": "6741f84fc3683eb3c3706eccf4c9adcfb4fb038926bdd07a0e7faf40504d161d",
+      "sha256": "fe49ad6790b21e46bfe12f01a771f04df24e3d2ad45ce4174f6f661eed4dddf8",
       "points": 166
     },
     {
       "file": "20090508015405.plt",
-      "sha256": "92ebc377360e0a9850de469c753b29fda24e5e9566f2f875b06e3fc8854fe802",
+      "sha256": "fa783c5c3b1566ba4424224e744bf367643d1d227d65eb8672aaeed261028443",
       "points": 133
     },
     {
       "file": "20090508100431.plt",
-      "sha256": "472a6549ad61accf7ab67adb6692a61ff5196afb783523d061d40ff5a7f3a8e6",
+      "sha256": "eadcd6619d3857d6bb4a128ec3863e02016e521ec14903005afade8d38fd012e",
       "points": 355
     },
     {
       "file": "20090509050136.plt",
-      "sha256": "4b6ffb90e6f3e1d136c962ad36248e59d8e4bfdc746536d61c877f524cff93e4",
+      "sha256": "d1705d7af7d66ed03bcf01878b6621c0067c1a53fbba667da2eb481af1f107fc",
       "points": 540
     },
     {
       "file": "20090509181636.plt",
-      "sha256": "f238184140d14b28e786c598a19d90a225d95d5808259f76490f90110e6cfb66",
+      "sha256": "5f71c80b2d306108a1af39735012657e0e091bdd410413f3badc83b473ec6643",
       "points": 173
     },
     {
       "file": "20090510020206.plt",
-      "sha256": "0007667ad71f75a99d06dc88f84b8b5e87cf56fe515ce913354e3f6d9a4ad367",
+      "sha256": "25329d5876a317a9fd5f754f2c566df1d18134560abbe8ebd0f5acd341aca5ab",
       "points": 817
     },
     {
       "file": "20090510222007.plt",
-      "sha256": "3215bcce104dd125c9de790b485dba3ec2868d83e4c02d200369ad3661260982",
+      "sha256": "cae74b01e4fc61aa7461534a0bbd35196cd2c408b8dc30888f806ae6ebbd048e",
       "points": 88
     },
     {
       "file": "20090511064136.plt",
-      "sha256": "f70279a5913c34bc7e387a544c342007be070bc6c92377512b79e857468d312c",
+      "sha256": "35d0770c152636aec69f315b4dab28a888d2653a1c6c0e7a56e78af0862f6e04",
       "points": 461
     },
     {
       "file": "20090511174427.plt",
-      "sha256": "40e88b936838a73802692bbcb6f48149226b1ebd48ca959fd3bb2dd9c8a77e71",
+      "sha256": "42758b968a479c708773345ec666863fc2578057e30eea15f55d8a13aad31f25",
       "points": 201
     },
     {
       "file": "20090512013109.plt",
-      "sha256": "cd8f0a2e08bdbf021f55d2d506db023f56727e08279092043a2b37d3907fa72e",
+      "sha256": "a2ba5e3d55432e3637c7f8b44e94d6739830207e30959e7655aedebeac14f23e",
       "points": 1084
     },
     {
       "file": "20090512195558.plt",
-      "sha256": "ee83dd8e4f305ed1c56d5ff8b78860e9d3bb7110da997a92c45359fb4eeeb3da",
+      "sha256": "b9c0a466918c1ac5e0d0ff84f37a810f0196d9201e9003312d8260ab8b79a9cf",
       "points": 100
     },
     {
       "file": "20090513054336.plt",
-      "sha256": "217d22f327f8c8c57022920cc83ab98781fab4d20dafc3cf4cc205e119ebd650",
+      "sha256": "b25f694226334677c08b553ea16b360848c7d10eff9f0f05df8e2549b84cbc19",
       "points": 645
     },
     {
       "file": "20090514015425.plt",
-      "sha256": "8c708ae6a528100a650f6f3ec718d24f8c1d51e1763601ceb168f5ca9f6099c6",
+      "sha256": "d3a8386e85c906de587df971abbc4bb3285f20cdafe708d3527c66378c7011ea",
       "points": 680
     },
     {
       "file": "20090515014004.plt",
-      "sha256": "0f9772266adb242aaba76d70a209423245534002c80c598b899d27ab45ba138e",
+      "sha256": "15f015bb7f7faaa48ee1ac430ba950c50e54bdbe242786f37af11bb1b7d346c3",
       "points": 978
     },
     {
       "file": "20090516091038.plt",
-      "sha256": "b41342cac94b38d7b950595dfa504335f9f0e2c8e77c60e3522020b05e863088",
+      "sha256": "0359ee4f6ffe97dd8ffe07640b96f3df8e31a27cb570acc646f5969e70076a1c",
       "points": 317
     },
     {
       "file": "20090517054624.plt",
-      "sha256": "bf8b76b59477bd49fb7361124c6f42be6d2c754255b8803c4673d7c76062be5f",
+      "sha256": "0856b6ee2c0acd178047bd14c6c8105d7f3d41787b041e78cc6cb5447963dd09",
       "points": 1011
     },
     {
       "file": "20090517220626.plt",
-      "sha256": "c88f792d814889ed038a968c0a2ea7132f3fc8a8651355ca5ace49c29b2a11c4",
+      "sha256": "85cfe1a70906e992d0c6d56e5ce80ec1b9f6bf4f9e8ab802cd6946ce75552de4",
       "points": 374
     },
     {
       "file": "20090518064638.plt",
-      "sha256": "af6cbad82d6aad2f08e420048f5b6e9a4c9a843db2e9a6adf485edf3adc96f2f",
+      "sha256": "f975c07be899e724e3cc8abae946ccc2783cdbacb41d6b2040f80a969f5ef970",
       "points": 1247
     },
     {
       "file": "20090519094537.plt",
-      "sha256": "88b42d6b4671b88b8578afb23292caa56c11a8994b3c163464beabbb0d4bd1f1",
+      "sha256": "01fafdab26b0aab5bdff222f9bfe8f005094e7fc43f1bcc5c72cf06f394e9aba",
       "points": 455
     },
     {
       "file": "20090519174038.plt",
-      "sha256": "764caec1a21f099bfc5f52d9f722e865eff781688720b72633b340ff2eaa21fc",
+      "sha256": "069796f6c61cc99bcbf203cc2b8d57d22605801976ffa1bb330bd93c46b031e9",
       "points": 114
     },
     {
       "file": "20090520010901.plt",
-      "sha256": "7914ba08f33dd107aa9c1d7a3ac9931a0e378863e794908a6a7c44aa7a671e61",
+      "sha256": "85df772d86c2f769b083a72982ea3f7c88500428a1cd8d8b3ede05b47539d1ce",
       "points": 185
     },
     {
       "file": "20090520125535.plt",
-      "sha256": "0ba9324cb61fc5812a64647569af9c6a73e786a242f537e8656c0e1ed015268f",
+      "sha256": "6a4233c9745f94168cee23e1119b5ecb5e75e41ee7b2171df944bd8e094f9049",
       "points": 94
     },
     {
       "file": "20090520210235.plt",
-      "sha256": "17254b43ed277dc4d5f268f06acd292aef3838206ef088ea30019319d8a1078b",
+      "sha256": "2df6918355ceb99ceb80b4708cd786a4e32c5f328f6fa0d7eb38bf741e4227e6",
       "points": 79
     },
     {
       "file": "20090521045307.plt",
-      "sha256": "dae05412cdd3fbb5cc7948c0d55245916accb2737bad6c2c537a7a8c6ca2267e",
+      "sha256": "616f5a6ca55889a7946ed804e17d521eccee95149a460afa217134fde33d6f9d",
       "points": 571
     },
     {
       "file": "20090521231053.plt",
-      "sha256": "1f27c014cbb273f87730fd0acc4e32d2a8d552094fff52217a581dfc5b10228a",
+      "sha256": "4e1b191e35b5251940c80266a86c6f8c56359aa650d82be098d3e379b1f7882f",
       "points": 1021
     },
     {
       "file": "20090522094234.plt",
-      "sha256": "b0fa411bdd2e3af5831e779fb4fc0e9a4156efcaac59ad3d9b4acd10a8a2ed0b",
+      "sha256": "8277ccc20b45411a9378b5241048f28f1f7295bd8ae07c8a4e9a56c5e6ad8102",
       "points": 2560
     },
     {
       "file": "20090523011253.plt",
-      "sha256": "30aa7205537d4f1f4fde9aaa483216fc27351a1eef42b2eeee1f123df32800cf",
+      "sha256": "2d7b70bd026a4accaa4db97b387e577b76cf74d1e225d9088bbf78ac0dbeb58d",
       "points": 3675
     },
     {
       "file": "20090524094557.plt",
-      "sha256": "2ea053083e289090501bb4bc381957b34dbed71c878d6cd3cf2516302a0e36e0",
+      "sha256": "1e819fa3aca6b6c873747667ce3db786f3ed4146e2a5f575d2ef6fcd8d0b18ef",
       "points": 422
     },
     {
       "file": "20090524215455.plt",
-      "sha256": "d1f3b1a7b77d4cc4443ecd65a1d4f9573039df6869c3239e17a287f336ac9f32",
+      "sha256": "9032770f8dd1f114df40a6ed4c5c845acdeaa3b5aeaaa78602d8d7e74822d2b6",
       "points": 218
     },
     {
       "file": "20090525093647.plt",
-      "sha256": "b12ae1d839449a08e7154501fd789095d8e992761338c9eff449487c00e8514d",
+      "sha256": "295d34fc14a806a2b8cc96d1eacb8533ba3a946a5c7a144b50428d43ada7e029",
       "points": 1372
     },
     {
       "file": "20090526040256.plt",
-      "sha256": "514e1e4e61720d0e0d10a7ecb67a39b440fa188cbecf47ae3bf49ee31045396f",
+      "sha256": "02c0e3cac61fcdbd339c42b2cf4b302b8de0a0b11000d9d7d96185cd42d25c92",
       "points": 765
     },
     {
       "file": "20090526170706.plt",
-      "sha256": "11d5f226575304d225075948aec7f5a1781b95dc178e167829fcdfda93e54db9",
+      "sha256": "b34e3dab36363c2b9e503e23eae7699b7837bb33cff03a0316f1b3af80985619",
       "points": 196
     },
     {
       "file": "20090527080105.plt",
-      "sha256": "3fb4734adff80bd365180287120faf01b93b6517efcdcf42f5a142001bf292c0",
+      "sha256": "d2bb1d71a583444989450a7137e73be5490fe3b3fcb04e5d9f2dca5570fc7283",
       "points": 1773
     },
     {
       "file": "20090528012338.plt",
-      "sha256": "c4e55d5e76c691cc4107785e9c692ee70da99b9d7cf57a31d1b690116b44acad",
+      "sha256": "cd9891de8072ea95686a9b71395553fc41e53d6c69460425e42e51a8dd57b1c5",
       "points": 3330
     },
     {
       "file": "20090530034445.plt",
-      "sha256": "985cccbc7608298a092723731bcdb3323217b32c4f7ee805a373af456450f3b9",
+      "sha256": "2c09b1a3fa51de5e0ac1ac0b4dd936be488210f3475cd413709ad71b671ff377",
       "points": 2075
     },
     {
       "file": "20090531031407.plt",
-      "sha256": "c9f5a710e1b524b41113ac1c19c19729eb812b34117925de70b8cf1c488f79cf",
+      "sha256": "82551ab852d0d58733d7fe30296de1bd189db25f8575984a7283cd52c0e3d08f",
       "points": 598
     },
     {
       "file": "20090531192301.plt",
-      "sha256": "2e7fe22a7b656ec21c0696579a3ac5761bf613711c0341832671e8aa20044295",
+      "sha256": "ffa57b463e57557c242cdac3a5ecf0904c5ca92c2227ff726ce8a10285d77a4f",
       "points": 106
     },
     {
       "file": "20090601082932.plt",
-      "sha256": "eb3242a78b6aca0e1d0ab10ccc7b18b87db48463af206b41bd27388751da0a64",
+      "sha256": "5bbc16c7e239126239af478cbaa3fe9251e5f77b5673cb54598dbd97269dcad1",
       "points": 108
     },
     {
       "file": "20090602035536.plt",
-      "sha256": "bebe34fd89dd214a6035baf52ab53c79f46e5ce847a86ede56c26a3b327c3f83",
+      "sha256": "dda2d4b87350a34f23b1bdb26d9c2e4f588b8c886efcf67433733c5e9b724275",
       "points": 1189
     },
     {
       "file": "20090602185307.plt",
-      "sha256": "546f86862832c3788dcaf5ab5baab7a46b95b1a4164509b0a466d7b29f25bbad",
+      "sha256": "a02cd437650f73333e9d95479c62aeac60ded339a5ed0c9c759da474fed822ff",
       "points": 538
     },
     {
       "file": "20090603064302.plt",
-      "sha256": "c01a231612da435bed2a719b8e93a11d248375a7efee40f1653fa7f1b85d0894",
+      "sha256": "8272cabbb8bf48a8288c242ff48815f1646d1dd079e8e96de7ee32c59d9f4e16",
       "points": 1072
     },
     {
       "file": "20090604053730.plt",
-      "sha256": "2d95ba54c7f3674af42707b95ef40dd9c0b8e13b12117597772de35c0cf393f2",
+      "sha256": "9978e75c351c0993fabf829c0bbaca47ae483f418004ad34b5431ae522f6d8e1",
       "points": 1468
     },
     {
       "file": "20090605012707.plt",
-      "sha256": "0cc69856c1333814624dea7e7551e03b3ed1f3d4f613980839c47031aa8216e0",
+      "sha256": "ac64badea7f0c7310030e4745a31bcff39ba24b9d8f3547b1245bbd392f80223",
       "points": 1636
     },
     {
       "file": "20090606060037.plt",
-      "sha256": "06e9f01ea321468a1b978082918d1533ca9d056be74b3d72273a7e86a4eb7e78",
+      "sha256": "3566deb9ced8e9a77a75a5ce6ee8f412749d5a6a0f237a94b4c6a3e7c4454b59",
       "points": 1350
     },
     {
       "file": "20090607075255.plt",
-      "sha256": "a4efb6ae61ff67349a46443e2753ab2f2fe9f810e2d4c6c1813a3ecd66ef1081",
+      "sha256": "0c021f5241f4cfc63e517121ab111b4d0900ccefb51e9a7a621a4bd090067673",
       "points": 646
     },
     {
       "file": "20090607163831.plt",
-      "sha256": "a0af93c5ff2b440bc881301a9e6a99bc2cf2885e3cb90ea160de8febc07924e9",
+      "sha256": "bbe41f948331956f5213358130fd808daad13d906c646e202ec0f28efe528b99",
       "points": 109
     },
     {
       "file": "20090608060034.plt",
-      "sha256": "7248d782afa484c1fe8fd0fcd02fb918916d94e26e4ee3c4698d598661624b60",
+      "sha256": "3aef78016a3cb366ec572c973044221cc257b4dee8b2073796367ce236ab310f",
       "points": 875
     },
     {
       "file": "20090609002030.plt",
-      "sha256": "cc1129daefa402856ad2d164a6ecef536b7aed297861f3dba35f34951a8da6ff",
+      "sha256": "69cce790bdf6345de3d0838adffb32eb51963cf32b79f83f47ff1b8a49e70870",
       "points": 3716
     },
     {
       "file": "20090610062438.plt",
-      "sha256": "7376bfc2e4ed6967ebe31578ea6bcb508d9f70eead83f974f9bfbf1bee82b9ce",
+      "sha256": "4cc4f04799c68de3d582e6603554c554cb9281d0b0b60df86679feb133d2c5c9",
       "points": 627
     },
     {
       "file": "20090610223636.plt",
-      "sha256": "94aea1ade3ea507f2ace99025ab837ab4154044f93f696b14d2c29ac908b3a5d",
+      "sha256": "a897486e3aec6f67afc08018b9ca8c6d735d0de15076d04389b822bc7c18b037",
       "points": 1846
     },
     {
       "file": "20090611221204.plt",
-      "sha256": "d0a2c1308da83dc9553431f6f326b4eac26430f5d2bd21b9f8fd6181dd61a4ee",
+      "sha256": "e75967a40cae22cb1f30ce17bd15b1290559cb25b9825e3e46191d53cf48e47d",
       "points": 267
     },
     {
       "file": "20090612072227.plt",
-      "sha256": "473b0e3b30f30e771be8c53c9bb40c4b6ccd1091f0a1827c3284e8b5f9c4555b",
+      "sha256": "9d4e10c827aa433d15adebb2736f00357f42a2c285a73ccb0cd273b0b0761df7",
       "points": 705
     },
     {
       "file": "20090612220336.plt",
-      "sha256": "91223a74fdb0a80ad67395c83937ead225b7be034509560e93d933f8091fafc8",
+      "sha256": "77f7aea6a77eb178fb1b09eb06ef458693d8c4942c6037bd79dbc20c2a81aee7",
       "points": 4784
     },
     {
       "file": "20090614065303.plt",
-      "sha256": "264c11e87e15b98ec4fb25ddfab9b48557526cdd5fda643180541ddd7f0bfd34",
+      "sha256": "fe89a46d95ba5aab5163a805f25c02d6bc9fb5ef9e22be117ada5bd4088b8fa4",
       "points": 1387
     },
     {
       "file": "20090615055603.plt",
-      "sha256": "3159f3a2c1f55fef746f62dbb0ba170fd035adf19269d577cdcf436fb30c670f",
+      "sha256": "e93ea7025bf05e00bb8ea034a3839ec2bf877a118b09c5c21f79f5fc1e48b194",
       "points": 649
     },
     {
       "file": "20090615183206.plt",
-      "sha256": "c012d13d39824cb9ff3d48d1c1ed1ad3ae78b2cc769c806038d880bc8e643ece",
+      "sha256": "9b481cb7da0c2115c0c7be4b3fcb80c28e46b1112caf3abd00d840ccd1b54cf7",
       "points": 87
     },
     {
       "file": "20090616054128.plt",
-      "sha256": "630283f524d1002fd778f56a2a940070292a215ff9328c52528aa3eeeeca3c88",
+      "sha256": "16705969b97ab29429bc25ca89c6cf64b5783b156889a9bead19624674816481",
       "points": 3608
     },
     {
       "file": "20090618005931.plt",
-      "sha256": "3d5a0aa28961166e7cbc50ef9ec37edb44debc749b4a3006145e0343d34203f7",
+      "sha256": "1cb00db6386b7329a25a86c0b5b0286e61ffa69ac4d8f2e8cb5bf42486ca4a6b",
       "points": 540
     },
     {
       "file": "20090619004036.plt",
-      "sha256": "bd0b3e9ca9cc754224d192c81eb2b0ca639e37d04b5621990c00fa90236fc1b6",
+      "sha256": "b5632c92f0039c31d8fba6c6547b48f3081c78ec430da5a0723ec8bdc43f62f8",
       "points": 1597
     },
     {
       "file": "20090620024527.plt",
-      "sha256": "e51ade62d8e025d5aa320cd0f51c4b21dbf4223abfef169e709d0538ba608a78",
+      "sha256": "3bc4fe4619bdf3825ef1ec3a2a220a746c4ac0143574923c7259959ff82bfc5d",
       "points": 682
     },
     {
       "file": "20090621101407.plt",
-      "sha256": "f1822429e416b9580d183f6b16f55f0685291fe44c4214538b1d3eb8825d2272",
+      "sha256": "6ca62015603db2de375810117d55fa1abb074e0c02ba5581110f1023c109b4fb",
       "points": 1864
     },
     {
       "file": "20090622095432.plt",
-      "sha256": "4f98c2d9acb2e47b5703bc77bb1d86fbaab881fc2f7dae0a43bd20f184e45f13",
+      "sha256": "c84073030aa09c32488dd77a4237cf3dfac8cd56e0ac925de3743f98e7215fa9",
       "points": 779
     },
     {
       "file": "20090623043635.plt",
-      "sha256": "fc90cb71ade89b096a7d5b630e48ed3c0a548d28e1c66c3a0bb2bf3bef987f80",
+      "sha256": "09cb310066b7f62c653e3a54da6faeb2d8bc174953d9f133f085f979b5ad8577",
       "points": 1814
     },
     {
       "file": "20090623233404.plt",
-      "sha256": "42ad8b236f8344139ebb66b052b51f40cf6f00c5efa4d2fc68469224db8cd213",
+      "sha256": "f69e6f273a876225492ea988daece52930d3d257022fc6010b8ab4451fd1f7dd",
       "points": 150
     },
     {
       "file": "20090624070430.plt",
-      "sha256": "9c8d5c97acc9b1d96c111d898a2282250014834975c4151c4e0a00fb3f45d717",
+      "sha256": "5798ea6616b7a386afe61003ad5a4650c1c4111734ebed36d12bb72dad67f2da",
       "points": 640
     },
     {
       "file": "20090624215736.plt",
-      "sha256": "7b80ca56daf4c9da15fb5c71c3e544d56032d45ca53ff1ec4f5bb0da5915e8ae",
+      "sha256": "789dfc51f98a11fce0d977eee818ec24ba2012be8001e962c24173a713982d05",
       "points": 87
     },
     {
       "file": "20090625041631.plt",
-      "sha256": "26fb8f5130a78b209207ef2af636e17181b30ff3c0340f3e5c7320720f940887",
+      "sha256": "2348216c7e478d8d930a6ba96b39d4ac6d2e34f8c4b58d2324e3b4fe0219e46b",
       "points": 2003
     },
     {
       "file": "20090626101307.plt",
-      "sha256": "bfe645c21a369e2d601d3d07a9cd87ff2619962358b21eaec7b3aedfa29cc8a5",
+      "sha256": "e91ad0bdec0ed8e9607ae2b54ebcc3f948a1532479cf85b0268a6f331c7e4a8a",
       "points": 610
     },
     {
       "file": "20090627025208.plt",
-      "sha256": "d121ea34f840730ff043a428ab02f8119cc9a4b31e32fc95caca7a3f7cfe1548",
+      "sha256": "b0e7fdbfc3a8f67421096ab3ff729501e3e56b4bf5582186c6b25ee9fb593870",
       "points": 293
     },
     {
       "file": "20090627101821.plt",
-      "sha256": "9bc385fce2768178cd60adeb20c5afd2e7137b15602f63f481045abd1fabd21a",
+      "sha256": "fce039858ca4d3e30f76f4670faf8b58b93c63c0cac1ab1b96cabf90695dfad2",
       "points": 1803
     },
     {
       "file": "20090628005229.plt",
-      "sha256": "254c038cb5dec6ba3ce14de9e76139b963261bf25b322e2e15d668244a6fb24c",
+      "sha256": "a95b9527470fc1badee7f26c95aa98913b4f7625114a8fc946389150b777687e",
       "points": 5848
     },
     {
       "file": "20090629011630.plt",
-      "sha256": "9567e2c5db3a7e97fa6fa7387eb223b05d7d705b6a7bc7b898167bf3381141cd",
+      "sha256": "fec2cedeaebd0d94a33ee4b6b5116afa9aa9353b93237a7cdbdabd654293923a",
       "points": 1986
     },
     {
       "file": "20090629173335.plt",
-      "sha256": "f7499a2ff4584649f40f84f312fc6344898da200fa39e9477dcc246613e6bf8e",
+      "sha256": "a86991b94eb5a566d56806838563fb50fb4047cbb07e68f03c882c1056e21c0e",
       "points": 919
     },
     {
       "file": "20090630045606.plt",
-      "sha256": "acff5fb822ec379ae0e2db20d54684c97b33adda5e1cce63a273d7e009f8dc4c",
+      "sha256": "b50a8d47281dee088dbf7e7845a666f5b25d7be0eb25ab491cd805b6f64e2ec1",
       "points": 802
     },
     {
       "file": "20090701044033.plt",
-      "sha256": "9beb9b96dd11093c856e179288f968417d0821bcf917086f427c3a45dcc20820",
+      "sha256": "e87c88ce30fc394cc3593304879581661521deea1808f2fd083978c5ae1235a0",
       "points": 168
     },
     {
       "file": "20090701110728.plt",
-      "sha256": "eaa746364136aae363ca404e2ea7a254131b416241cd3e860c57d5a82c5c5454",
+      "sha256": "6f6d401362be01a33186c1199fa5920c06dc10cd38a133a9dcd9b7134260e684",
       "points": 18
     },
     {
       "file": "20090701171936.plt",
-      "sha256": "b30e1a8e756b47c90e08bc72f81e10cada648e529372f6385cc2e695a3404b83",
+      "sha256": "1f9d55ce3526db749ce6b99e82e62453a7459de386e69034952331d5d485e962",
       "points": 94
     },
     {
       "file": "20090702022530.plt",
-      "sha256": "cc278dbcfc4253f3c5c725029e6b7f3564b1252daa95cc01d1b432b80d35e853",
+      "sha256": "74049419e13e803f0dc766b6bd68dcfc72cc5859dfa0590fa2412b671b6bf038",
       "points": 5757
     },
     {
       "file": "20090703002800.plt",
-      "sha256": "d18f361e5c63559d60add521a29cf5782d0d9b4fa9a5916b3bebdf906d4d1b16",
+      "sha256": "4cf3d9ae2fb53645b2c0060af2fa8f9cc2426b0734bd6c43edbbb7fbccab60e5",
       "points": 1788
     },
     {
       "file": "20090704042634.plt",
-      "sha256": "c7bcc8e45f16ceb77cf85745c6be833770f66edbdc80b63e3ed117736c8d6f8e",
+      "sha256": "1bec082b1814074b08b6c383fdf32908f097d77f5f3c52bdbb5f42d5485ddf34",
       "points": 436
     },
     {
       "file": "20090705025307.plt",
-      "sha256": "0b04aa1418369e26f57a2cd4e27de71f9d5744c36ca6615e562238c1b0f5c622",
+      "sha256": "eb99af1a94909ab2b239d32dc2bf9575b8d8317f7e9e0fea81188a81b88e4758",
       "points": 2312
     }
   ],
