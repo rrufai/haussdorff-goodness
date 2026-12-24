@@ -64,7 +64,7 @@ cargo run --release -- --experiment e5 --data-dir data --output results
 | `e2` | Hausdorff error vs area error correlation | Synthetic |
 | `e3` | Leading constants across input types (disk, ellipse, jagged) | Synthetic |
 | `e4` | Timing benchmark — amortized time per point vs k | Synthetic |
-| `e5` | GPS trajectory — 50,000 Beijing coords (GeoLife) | `data/geolife/` |
+| `e5` | GPS trajectory — 50,000 Beijing coords (GeoLife) | `data/gps/geolife_user000/` |
 | `e6` | Global airports — 7,698 locations (OpenFlights) | `data/airports.dat` |
 | `e7` | Global earthquakes — 503 epicentres, M4.5+, 30 days (USGS) | `data/earthquakes_4.5_month.csv` |
 
