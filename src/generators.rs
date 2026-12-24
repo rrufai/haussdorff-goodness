@@ -12,13 +12,22 @@ pub fn random_disk(n: usize, seed: u64) -> Vec<Point> {
     }).collect()
 }
 
+/// n points uniformly on the boundary of an axis-aligned ellipse (semi-axes aspect×1 and 1),
+/// in a random streaming order. Every point is a hull vertex.
+/// aspect=2.0 gives a 2:1 ellipse matching the paper's leading-constant experiment.
 pub fn ellipse_stream(n: usize, aspect: f64, seed: u64) -> Vec<Point> {
+    use std::f64::consts::TAU;
+    // Uniform boundary sampling via arc-length parametrisation (approximated by equal angles).
+    let mut pts: Vec<Point> = (0..n).map(|i| {
+        let theta = TAU * i as f64 / n as f64;
+        Point { x: aspect * theta.cos(), y: theta.sin() }
+    }).collect();
     let mut rng = StdRng::seed_from_u64(seed);
-    (0..n).map(|_| {
-        let theta = rng.gen::<f64>() * 2.0 * PI;
-        let r = rng.gen::<f64>().sqrt();
-        Point { x: r * aspect * theta.cos(), y: r * theta.sin() }
-    }).collect()
+    for i in (1..n).rev() {
+        let j = rng.gen_range(0..=i);
+        pts.swap(i, j);
+    }
+    pts
 }
 
 pub fn jagged_convex_poly(n: usize, seed: u64) -> Vec<Point> {
@@ -69,7 +78,7 @@ pub fn circle_boundary_stream(n: usize, seed: u64) -> Vec<Point> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::metrics::{convex_hull, polygon_area};
+    use crate::metrics::convex_hull;
 
     #[test]
     fn disk_has_n_points() {
@@ -87,11 +96,18 @@ mod tests {
 
     #[test]
     fn ellipse_aspect_ratio() {
-        let pts = ellipse_stream(2000, 10.0, 1);
+        // All points are on the boundary: x = 2*cos(theta), y = sin(theta).
+        // With enough points we approach the theoretical semi-axes exactly.
+        let pts = ellipse_stream(2000, 2.0, 1);
         let max_x = pts.iter().map(|p| p.x.abs()).fold(0.0_f64, f64::max);
         let max_y = pts.iter().map(|p| p.y.abs()).fold(0.0_f64, f64::max);
         let ratio = max_x / max_y;
-        assert!(ratio > 7.0 && ratio < 13.0, "aspect ratio {:.2} not ~10", ratio);
+        assert!(ratio > 1.8 && ratio < 2.2, "aspect ratio {:.4} not ~2", ratio);
+        // All points must be on the ellipse boundary (tolerance for float rounding).
+        for p in &pts {
+            let r = (p.x / 2.0).powi(2) + p.y.powi(2);
+            assert!((r - 1.0).abs() < 1e-9, "point ({:.4},{:.4}) not on ellipse: r²={:.8}", p.x, p.y, r);
+        }
     }
 
     #[test]

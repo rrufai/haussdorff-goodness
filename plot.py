@@ -26,6 +26,7 @@ def fit_slope(ks, errs):
 def fig_e1e2(results_dir, out_dir):
     rows = load_csv(Path(results_dir) / "e1e2_errors.csv")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+    all_ks = []
     for m in MEASURES:
         mr = [r for r in rows if r["measure"] == m]
         ks  = [int(r["k"]) for r in mr]
@@ -35,7 +36,8 @@ def fig_e1e2(results_dir, out_dir):
         ax2.loglog(ks, hd, STYLES[m], color=COLORS[m], label=LABELS[m])
         sl, _ = fit_slope(ks, ae)
         print(f"  E1 {m}: slope={sl:.3f}")
-    kref = np.array([min(ks), max(ks)], dtype=float)
+        all_ks.extend(ks)
+    kref = np.array([min(all_ks), max(all_ks)], dtype=float)
     ax1.loglog(kref, 0.5*kref**-2, "k--", linewidth=1, label=r"$k^{-2}$")
     ax2.loglog(kref, 0.5*kref**-2, "k--", linewidth=1, label=r"$k^{-2}$")
     ax1.set(xlabel="k", ylabel="relative area error", title="E1: Area error vs k")
@@ -50,13 +52,21 @@ def fig_e1e2(results_dir, out_dir):
 def fig_e3(results_dir, out_dir):
     rows = load_csv(Path(results_dir) / "e3_constants.csv")
     streams = sorted(set(r["stream"] for r in rows))
-    x = np.arange(len(streams)); width = 0.25
+    n = len(MEASURES)
+    width = 0.7 / n
+    x = np.arange(len(streams))
     fig, ax = plt.subplots(figsize=(8, 4))
     for i, m in enumerate(MEASURES):
-        means = [float(next(r["mean_constant"] for r in rows
-                           if r["stream"]==s and r["measure"]==m)) for s in streams]
+        means = []
+        for s in streams:
+            row = next((r for r in rows if r["stream"] == s and r["measure"] == m), None)
+            if row is None:
+                raise ValueError(f"Missing CSV row for stream={s!r} measure={m!r}; "
+                                 f"regenerate the CSV with the current binary.")
+            means.append(float(row["mean_constant"]))
         ax.bar(x + i*width, means, width, label=LABELS[m], color=COLORS[m])
-    ax.set(xticks=x+width, xticklabels=streams, ylabel="C (err*k^2)", title="E3: Leading constants")
+    ax.set(xticks=x + (n - 1)*width/2, xticklabels=streams,
+           ylabel="C (err*k^2)", title="E3: Leading constants")
     ax.legend(); ax.grid(axis="y", alpha=0.3)
     plt.tight_layout()
     plt.savefig(Path(out_dir) / "fig_e3_constants.pdf")

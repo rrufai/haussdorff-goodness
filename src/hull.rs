@@ -17,6 +17,22 @@ impl Point {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Measure { Area, Height, Angle, Beta, Perimeter, Base }
 
+pub fn measure_label(m: Measure) -> &'static str {
+    match m {
+        Measure::Area      => "area",
+        Measure::Height    => "height",
+        Measure::Angle     => "angle",
+        Measure::Beta      => "beta",
+        Measure::Perimeter => "perimeter",
+        Measure::Base      => "base",
+    }
+}
+
+pub const ALL_MEASURES: &[Measure] = &[
+    Measure::Area, Measure::Height, Measure::Angle,
+    Measure::Beta, Measure::Perimeter, Measure::Base,
+];
+
 #[derive(Clone, Debug)]
 struct Vertex {
     pt: Point,
@@ -43,8 +59,12 @@ fn ear_area(u: Point, v: Point, w: Point) -> f64 {
     0.5 * cross(u, v, w).abs()
 }
 
+fn dist(a: Point, b: Point) -> f64 {
+    f64::hypot(b.x - a.x, b.y - a.y)
+}
+
 fn ear_height(u: Point, v: Point, w: Point) -> f64 {
-    let base = ((w.x - u.x).powi(2) + (w.y - u.y).powi(2)).sqrt();
+    let base = dist(u, w);
     if base < 1e-14 { return 0.0; }
     2.0 * ear_area(u, v, w) / base
 }
@@ -59,28 +79,29 @@ fn ear_angle(u: Point, v: Point, w: Point) -> f64 {
     (dot / mag).clamp(-1.0, 1.0).acos()
 }
 
-
+// ear_beta = PI - angle: flat vertices (angle ≈ PI) get low goodness, deleted first.
+// ear_angle alone would delete sharp vertices first (inverted order).
+// Degenerate case (mag < 1e-14): ear_angle returns 0.0, so ear_beta returns PI.
+// That is correct — degenerate zero-length vertices have maximum "flatness" and
+// should be removed first, not protected.
 fn ear_beta(u: Point, v: Point, w: Point) -> f64 {
     std::f64::consts::PI - ear_angle(u, v, w)
 }
 
 fn ear_perimeter(u: Point, v: Point, w: Point) -> f64 {
-    let uv = ((v.x-u.x).powi(2)+(v.y-u.y).powi(2)).sqrt();
-    let vw = ((w.x-v.x).powi(2)+(w.y-v.y).powi(2)).sqrt();
-    let uw = ((w.x-u.x).powi(2)+(w.y-u.y).powi(2)).sqrt();
-    uv + vw + uw
+    dist(u, v) + dist(v, w) + dist(u, w)
 }
 
-fn ear_base(u: Point, v: Point, w: Point) -> f64 {
-    let _ = v;
-    ((w.x-u.x).powi(2)+(w.y-u.y).powi(2)).sqrt()
+fn ear_base(_u: Point, _v: Point, _w: Point) -> f64 {
+    dist(_u, _w)
 }
 
 fn goodness_fn(u: Point, v: Point, w: Point, m: Measure) -> f64 {
     match m {
-        Measure::Area   => ear_area(u, v, w),
-        Measure::Height => ear_height(u, v, w),
-        Measure::Angle     => ear_angle(u, v, w),
+        Measure::Area      => ear_area(u, v, w),
+        Measure::Height    => ear_height(u, v, w),
+        // Angle goodness: PI - interior_angle, so flat vertices (≈PI) score low and die first.
+        Measure::Angle     => ear_beta(u, v, w),
         Measure::Beta      => ear_beta(u, v, w),
         Measure::Perimeter => ear_perimeter(u, v, w),
         Measure::Base      => ear_base(u, v, w),
@@ -112,7 +133,11 @@ impl StreamingHull {
         if self.is_inside(p) { return; }
 
         self.expand(p);
-        // delete_min only needed once we are at capacity (n_hull == k)
+        // Refresh extrema protection BEFORE pruning so a newly inserted extremum
+        // cannot be selected for deletion. The reviewer's witness (see test below)
+        // shows that calling update_extrema() only after delete_min allows the new
+        // North vertex to be deleted instead of a genuine interior candidate.
+        self.update_extrema();
         while self.n_hull > self.k {
             self.delete_min();
         }
@@ -403,6 +428,34 @@ mod tests {
         assert!(verts.len() >= 4, "GPS hull should have at least 4 vertices, got {}", verts.len());
         // The final hull should be a convex quadrilateral with the 4 extreme far points
         assert!(sh.n_hull() <= 5);
+    }
+
+    #[test]
+    fn protection_before_pruning_regression() {
+        // Reviewer witness: inserting a new North extremum must NOT delete it.
+        // With k=5, all five initial vertices are hull vertices (N,E,S,W,q all on hull).
+        // Inserting p=(0.1, 1.0005) makes p the new unique North extremum.
+        // Before the fix, update_extrema() ran after delete_min(), so p was not protected
+        // and was deleted (h(p)≈0.0015 < h(q)≈0.535). After the fix, p is protected
+        // before any candidate is selected, so q is deleted instead.
+        let n  = Point::new( 0.0,    1.0   );
+        let e  = Point::new( 1.0,    0.99  );
+        let s  = Point::new( 0.0,   -1.0   );
+        let w  = Point::new(-1.0,    0.99  );
+        let q  = Point::new( 0.9,   -0.4   );
+        let p  = Point::new( 0.1,    1.0005);
+
+        let mut sh = StreamingHull::new(5, Measure::Height);
+        for &pt in &[n, e, s, w, q] { sh.insert(pt); }
+        sh.insert(p);
+
+        let verts = sh.hull_vertices();
+        // p must be retained — it is the strict North extremum of all 6 seen points.
+        let max_y = verts.iter().map(|v| v.y).fold(f64::NEG_INFINITY, f64::max);
+        assert!(
+            (max_y - 1.0005).abs() < 1e-9,
+            "North extremum p=(0.1,1.0005) was deleted; retained max_y={max_y:.6}"
+        );
     }
 
 }

@@ -2,14 +2,14 @@ use std::fs;
 use std::io::Write;
 use std::path::Path;
 
-use crate::hull::{Measure, StreamingHull};
+use crate::hull::{ALL_MEASURES, measure_label, StreamingHull};
 use crate::metrics::{convex_hull, hausdorff_dist, area_error};
 use crate::generators::circle_boundary_stream;
 use crate::metrics::diam;
 
 const K_VALUES: &[usize] = &[3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 75, 100, 150, 200];
 const N: usize = 10_000;
-const N_SEEDS: u64 = 10;
+const N_SEEDS: u64 = 20;
 
 pub fn run(output_dir: &Path) {
     fs::create_dir_all(output_dir).unwrap();
@@ -18,15 +18,8 @@ pub fn run(output_dir: &Path) {
     writeln!(f, "k,measure,mean_area_err,std_area_err,mean_hd_err,std_hd_err").unwrap();
 
     for &k in K_VALUES {
-        for &m in &[Measure::Area, Measure::Height, Measure::Angle, Measure::Beta, Measure::Perimeter, Measure::Base] {
-            let label = match m {
-                Measure::Area      => "area",
-                Measure::Height    => "height",
-                Measure::Angle     => "angle",
-                Measure::Beta      => "beta",
-                Measure::Perimeter => "perimeter",
-                Measure::Base      => "base",
-            };
+        for &m in ALL_MEASURES {
+            let label = measure_label(m);
             let mut area_errs = Vec::new();
             let mut hd_errs   = Vec::new();
 
