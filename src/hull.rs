@@ -539,19 +539,24 @@ mod tests {
 
     #[test]
     fn ear_angle_small_scale() {
-        // u=(-s,0),v=(0,0),w=(s,s), s=1e-8: angle should be 3pi/4, not 0.
+        // u=(-s,0), v=(0,0), w=(s,s), s=1e-8: interior angle = 3pi/4, beta = pi/4.
+        // The old acos(dot/mag) implementation returned 0 for both when s=1e-8.
         let s = 1e-8_f64;
         let u = Point::new(-s, 0.0);
-        let v = Point::new(0.0, 0.0);
-        let w = Point::new(s, s);
-        // goodness_fn not public; test via StreamingHull indirectly by checking
-        // that it doesn't panic and produces a triangle with correct area
-        // (the angle function is tested here via a direct module-level call).
-        // We use the existing metric: just ensure hull initializes.
+        let v = Point::new( 0.0, 0.0);
+        let w = Point::new(  s,   s);
+        let angle = goodness_fn(u, v, w, Measure::Angle);
+        let beta  = goodness_fn(u, v, w, Measure::Beta);
+        let expected_angle = 3.0 * std::f64::consts::PI / 4.0;
+        let expected_beta  = std::f64::consts::PI / 4.0;
+        assert!((angle - expected_angle).abs() < 1e-10,
+            "Angle at s=1e-8 wrong: got {angle}, expected {expected_angle}");
+        assert!((beta  - expected_beta ).abs() < 1e-10,
+            "Beta at s=1e-8 wrong: got {beta}, expected {expected_beta}");
+        // Also verify hull initialization (separate concern from the score value).
         let mut sh = StreamingHull::new(4, Measure::Angle);
         sh.insert(u); sh.insert(v); sh.insert(w);
-        let verts = sh.hull_vertices();
-        assert_eq!(verts.len(), 3, "small-scale angle triangle must initialize");
+        assert_eq!(sh.hull_vertices().len(), 3, "small-scale angle triangle must initialize");
     }
 
     #[test]
