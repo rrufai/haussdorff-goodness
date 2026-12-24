@@ -115,60 +115,52 @@ impl StreamingHull {
     }
 
     pub fn insert(&mut self, p: Point) {
-        // Bootstrap: accumulate points until we have 3 non-collinear ones.
-        // Collinear/duplicate points are buffered; no triangle until a non-collinear
-        // arrival. After init, all remaining buffered points are re-inserted so none
-        // are silently discarded.
+        // Bootstrap state machine: empty -> point -> segment -> triangle.
+        // O(1) work per arrival; no collinear triple scan.
         if self.n_hull == 0 {
-            // Deduplicate: skip exact duplicate of last stored point
-            if let Some(last) = self.arena.last() {
-                if (last.pt.x - p.x).abs() < 1e-14 && (last.pt.y - p.y).abs() < 1e-14 {
+            let n = self.arena.len();
+            if n == 0 {
+                self.arena.push(Vertex { pt: p, goodness: 0.0, prev: 0, next: 0, alive: true, protected: false });
+                return;
+            } else if n == 1 {
+                let p0 = self.arena[0].pt;
+                if (p0.x - p.x).abs() < 1e-14 && (p0.y - p.y).abs() < 1e-14 { return; }
+                self.arena.push(Vertex { pt: p, goodness: 0.0, prev: 0, next: 0, alive: true, protected: false });
+                return;
+            } else {
+                // Segment state: arena[0]=seg_start, arena[1]=seg_end
+                let p0 = self.arena[0].pt;
+                let p1 = self.arena[1].pt;
+                let seg_len = dist(p0, p1);
+                if seg_len < 1e-14 {
+                    // Degenerate: replace far endpoint
+                    if dist(p0, p) > dist(p0, p1) { self.arena[1].pt = p; }
                     return;
                 }
-            }
-            self.arena.push(Vertex {
-                pt: p, goodness: 0.0, prev: 0, next: 0,
-                alive: true, protected: false,
-            });
-            // Scan for first non-collinear triple in buffered points
-            let n = self.arena.len();
-            if n >= 3 {
-                let mut found = None;
-                 'outer: for i in 0..n {
-                    for j in i+1..n {
-                        for k in j+1..n {
-                            let pi = self.arena[i].pt;
-                            let pj = self.arena[j].pt;
-                            let pk = self.arena[k].pt;
-                            if cross(pi, pj, pk).abs() > 1e-14 {
-                                found = Some((i, j, k));
-                                break 'outer;
-                            }
-                        }
-                    }
+                let c = cross(p0, p1, p);
+                let rel_tol = 1e-10 * seg_len * seg_len;
+                if c.abs() <= rel_tol {
+                    // Collinear: extend segment if p falls outside current endpoints
+                    let dx = p1.x - p0.x; let dy = p1.y - p0.y;
+                    let t = ((p.x - p0.x) * dx + (p.y - p0.y) * dy) / (seg_len * seg_len);
+                    if t < 0.0 { self.arena[0].pt = p; }
+                    else if t > 1.0 { self.arena[1].pt = p; }
+                    return;
                 }
-                if let Some((i, j, k)) = found {
-                    // Collect all other buffered points to re-insert after init
-                    let all_pts: Vec<Point> = self.arena.iter().map(|v| v.pt).collect();
-                    // Reset arena to just the three seed points
-                    let p0 = all_pts[i]; let p1 = all_pts[j]; let p2 = all_pts[k];
-                    self.arena.clear();
-                    for &pt in &[p0, p1, p2] {
-                        self.arena.push(Vertex {
-                            pt, goodness: 0.0, prev: 0, next: 0,
-                            alive: true, protected: false,
-                        });
-                    }
-                    self.init_triangle();
-                    // Re-insert remaining buffered points through the normal path
-                    for (idx, &pt) in all_pts.iter().enumerate() {
-                        if idx != i && idx != j && idx != k {
-                            self.insert(pt);
-                        }
-                    }
+                // Non-collinear: form triangle, ensuring CCW
+                let tp0 = p0; let tp1 = p1; let tp2 = p;
+                self.arena.clear();
+                let (a, b, c_pt) = if cross(tp0, tp1, tp2) > 0.0 {
+                    (tp0, tp1, tp2)
+                } else {
+                    (tp0, tp2, tp1)
+                };
+                for &pt in &[a, b, c_pt] {
+                    self.arena.push(Vertex { pt, goodness: 0.0, prev: 0, next: 0, alive: true, protected: false });
                 }
+                self.init_triangle();
+                return;
             }
-            return;
         }
 
         // Once bootstrapped, process every point normally
@@ -215,13 +207,10 @@ impl StreamingHull {
             let nxt = self.arena[cur].next;
             let a = self.arena[cur].pt;
             let b = self.arena[nxt].pt;
-            // Scale-relative tolerance: |cross| has units length^2.
-            // Use eps * edge_length * max_coord to avoid false interior
-            // classification after rescaling.
+            // Translation-invariant tolerance: cross(a,b,p) has units length^2.
+            // edge_len^2 is the natural unit; this is independent of absolute coordinates.
             let edge_len = dist(a, b);
-            let max_coord = a.x.abs().max(a.y.abs()).max(b.x.abs()).max(b.y.abs())
-                               .max(p.x.abs()).max(p.y.abs()).max(1.0);
-            let tol = 1e-10 * edge_len * max_coord;
+            let tol = 1e-10 * edge_len * edge_len;
             if cross(a, b, p) < -tol {
                 return false;
             }
@@ -531,6 +520,41 @@ mod tests {
         StreamingHull::new(3, Measure::Area);
     }
 
+
+    #[test]
+    fn startup_long_collinear_prefix_o1_work() {
+        // A long collinear prefix must not cause O(N^4) work.
+        // Passes if it terminates in reasonable time (the state machine is O(1)/step).
+        let mut sh = StreamingHull::new(4, Measure::Area);
+        for i in 0..200 {
+            sh.insert(Point::new(i as f64, 0.0));
+        }
+        // Still no triangle yet — hull is empty during collinear startup
+        assert_eq!(sh.hull_vertices().len(), 0);
+        // Now add a non-collinear point
+        sh.insert(Point::new(0.0, 1.0));
+        let verts = sh.hull_vertices();
+        assert!(verts.len() >= 3, "expected triangle after first non-collinear point");
+        // The segment spans [0,0]->[199,0]; after triangle init the max-x vertex = 199
+        let max_x = verts.iter().map(|v| v.x).fold(f64::NEG_INFINITY, f64::max);
+        assert!(max_x >= 198.9, "segment far endpoint should be preserved; max_x={max_x}");
+    }
+
+    #[test]
+    fn translation_invariant_containment() {
+        // With T=1e12, exterior point p=(T+10,T) must be classified exterior.
+        // The old max_coord predicate failed: tol >> |cross|.
+        let t = 1e12_f64;
+        let mut sh = StreamingHull::new(4, Measure::Area);
+        for &(x, y) in &[(t, t), (t + 1.0, t), (t, t + 1.0), (t - 1.0, t)] {
+            sh.insert(Point::new(x, y));
+        }
+        sh.insert(Point::new(t + 10.0, t)); // exterior East point
+        let verts = sh.hull_vertices();
+        let max_x = verts.iter().map(|v| v.x).fold(f64::NEG_INFINITY, f64::max);
+        assert!((max_x - (t + 10.0)).abs() < 1.0,
+            "translated exterior point incorrectly classified as interior; max_x={max_x:.0}");
+    }
 
     #[test]
     fn collinear_startup_no_silent_loss() {
